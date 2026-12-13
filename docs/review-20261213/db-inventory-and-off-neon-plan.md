@@ -21,22 +21,24 @@ Populated tables in the public copy (rows): articles 60, articles_blocks_text 14
 - **Schema:** the CMS `main` migration index has 18 entries. The copy lacks `20261111_230000_indexnow_attempts` and `20261115_120000_subscriber_consent_fields` (shipped with CMS #80), and carries `seo-audit-fix`, which is no longer in `main`'s index. Running the current CMS against this copy would need those two migrations first.
 - **Not checked:** subscribers, leads, push and users tables (private data, and empty in the copy anyway), and media binaries (the rows point at object storage).
 
-**Conclusion:** the copy is useful for rehearsals. It is **not** a valid source for production: a migration must dump from Neon again (a backup branch), not from this copy.
+**Conclusion:** the 2026-11-25 copy is incomplete. **Superseded 2026-12-13** by a complete read-only dump of Neon `production` (one pg_dump, PG 18.7 client and server, direct endpoint, `-Fc --no-owner --no-privileges`, 2,115,624 bytes, `pg_restore -l` 160 table-data entries, restored without errors into the new local DB `hls_prod_dump_20261213`): 68 published articles, 70 tools, 19 ledger rows incl. both #80 migrations (batch 15, applied 2026-11-25 12:25:09 UTC). The dump file stays local (scratchpad) and is not committed. The old `prod-snapshot.dump` in the main checkout is 0 bytes (a failed earlier attempt).
 
-## 2. Hosting options Hostinger can reach (verify current terms before choosing; no purchase made)
+## 2. Hosting options Hostinger can reach (refined 2026-12-13, official docs; no purchase made)
 
-Facts from the 2026-11-25 plan: production DB is about 59 MB on the Neon free plan. Network transfer stood at 86.5% of the allowance, which is why we are moving. The owner's PC (`hls-pg18`) is not reachable from Hostinger and is not an option.
+**What actually limits us is egress, not storage.** Prod is about 62 MB (branch logical size 61.8 MB on 2026-12-13). Last cycle the network transfer reached 4.73 GB, 86.5% of Neon Free's allowance. Neon Free gives **5 GB public transfer per project per month**; once that is used up the compute is suspended and requests fail, i.e. the CMS and every frontend build go down. Likely drivers (to confirm): every Vercel build reads the whole catalogue through the CMS (there were 42 pending deploys and 17 deploy-log rows on 2026-11-25), plus admin use. Cutting rebuild frequency lowers egress on any host.
 
-| Option | Cost | Strengths | Trade-offs |
+| Option | Cost | Verified limits (source, read 2026-12-13) | Fit |
 |---|---|---|---|
-| A. Supabase free | $0 | Managed standard Postgres, TLS, Payload/drizzle compatible, pooler | Pauses after ~1 week idle (a live site keeps it awake); free-tier size/egress caps; no backups on free, so we keep our own dumps |
-| B. Aiven free Postgres | $0 | Managed, standard Postgres | Single small node, low connection limit, may power off when idle; check region latency |
-| C. Oracle Cloud Always Free VM + Postgres (Docker) | $0 (card for identity check) | Generous compute, full control, no egress anxiety | We operate it: patches, backups, firewall, TLS, monitoring; account approval can be slow |
-| D. Hostinger VPS (smallest) + Postgres (Docker) | low monthly, **purchase** | Same provider as the CMS, low latency, no third-party egress caps | Paid; we operate backups and updates |
-| E. Stay on Neon, paid tier | low monthly, **purchase** | Zero migration risk, branching and snapshots | Recurring cost; vendor unchanged |
-| Not viable | — | Owner PC via tunnel (uptime; Hostinger can't run the tunnel client), Render free Postgres (expires), CockroachDB (Payload adapter unsupported) | |
+| A. Neon **Launch** (stay, upgrade) | pay-as-you-go, no monthly minimum: $0.106/CU-hour, $0.35/GB-month storage | 500 GB transfer per project included, then $0.09/GB; no hard size limit ([neon.com/docs/introduction/plans](https://neon.com/docs/introduction/plans)) | Zero migration risk. Cost depends on active compute hours; storage is cents. **Purchase: owner decision** |
+| B. Aiven Free Postgres | $0, no card | 1 node, 1 CPU, 1 GB RAM, **1 GB disk**, **max_connections 20**, backups included; may power off if idle (notified first); Aiven may change region/provider at any time ([pg-free-tier](https://aiven.io/docs/products/postgresql/concepts/pg-free-tier), [free-plan](https://aiven.io/docs/platform/concepts/free-plan)) | No egress cap is stated. Risks: no region choice (latency to Hostinger unknown), 20 connections (set the Payload pool to ≤ 5), idle power-off |
+| C. Supabase Free | $0 | **500 MB DB, 5 GB egress**, 2 free projects, paused after 1 week of inactivity (email warning first) ([billing](https://supabase.com/docs/guides/platform/billing-on-supabase), [pausing FAQ](https://supabase.com/kb/faqs/platform/free-project-pausing)); free direct connections are IPv6-only, IPv4 must use the shared pooler | **Same 5 GB egress cap as Neon Free, so it does not solve the problem.** The 2026-11-25 recommendation of Supabase is withdrawn |
+| D. Hostinger VPS + Postgres (Docker) | low monthly, **purchase** | Not verified this session (check current Hostinger plan page) | Same provider, no third-party egress; we run backups and updates |
+| Not viable | — | Owner PC / `hls-pg18` (not reachable from Hostinger); Render free Postgres (expires); CockroachDB (Payload adapter unsupported). Oracle Always Free not re-verified this session | |
 
-**Recommendation:** A as the $0 target (the DB is small). D or E as the paid fallback when size or traffic grows. Keep the Neon backup branch for 14 days after cutover.
+**Recommendation (owner decides):**
+1. First, cut egress without moving: build only on publish (debounce the CMS → Vercel deploy hook) and stop no-op rebuilds. This is code-only and free.
+2. If the cap is still at risk: **A (Neon Launch)** is the safest; it keeps backups and branches and needs no migration. **B (Aiven Free)** is the $0 alternative if its region latency to Hostinger measures acceptably in a read-only test.
+3. Keep `backup-before-release-20261125` (archived, created 2026-11-25 12:03 UTC) and today's local dump until any change has run cleanly for 14 days.
 
 ## 3. Procedure (each step needs the owner's go)
 1. Owner creates the target DB (A) and stores its connection string only in Hostinger env / a password manager. Claude never sees or prints it.

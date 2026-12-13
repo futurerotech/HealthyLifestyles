@@ -29,6 +29,7 @@ import { resolveAuthorIdentity, resolveCmsAuthorRelation, validateAuthorInventor
 // P15-P7 — off by default; set P7_FIXTURE=1 ONLY for the render-proof build.
 const P7_FIXTURE_ON = process.env.P7_FIXTURE === '1';
 import { SITE as LOCAL_SITE, NAV_LINKS as LOCAL_NAV_LINKS, FOOTER_LEGAL as LOCAL_FOOTER_LEGAL, FOOTER_COMPANY as LOCAL_FOOTER_COMPANY, SOCIAL_FOLLOW as LOCAL_SOCIAL_FOLLOW, SOCIAL_NETWORKS as LOCAL_SOCIAL_NETWORKS, ANALYTICS as LOCAL_ANALYTICS, CONTACT as LOCAL_CONTACT } from '../consts';
+import { TOOL_GUIDE_PICKS } from '../data/tool-guides';
 
 const CMS_URL = (process.env.CMS_URL || (import.meta.env.CMS_URL as string) || 'http://localhost:3000').replace(/\/$/, '');
 const DISABLED = (process.env.CMS_DISABLE ?? (import.meta.env.CMS_DISABLE as string)) === '1';
@@ -789,10 +790,26 @@ export async function getArticlesByTag(tagSlug: string): Promise<Article[]> {
 }
 
 export async function getArticlesForTool(toolSlug: string, limit = 3): Promise<Article[]> {
-  const all = await getArticles();
-  return all.filter((a) => a.primaryTool === toolSlug || (a.relatedTools || []).includes(toolSlug))
-    .sort(byNewest)
-    .slice(0, limit);
+  const [all, tools] = await Promise.all([getArticles(), getTools()]);
+  const linksTo = (a: Article, slugs: Set<string>) =>
+    (a.primaryTool && slugs.has(a.primaryTool)) || (a.relatedTools || []).some((s) => slugs.has(s));
+  const direct = all.filter((a) => linksTo(a, new Set([toolSlug]))).sort(byNewest);
+  if (direct.length >= limit) return direct.slice(0, limit);
+  const picks = (TOOL_GUIDE_PICKS[toolSlug] || [])
+    .map((slug) => all.find((a) => a.slug === slug))
+    .filter((a): a is Article => !!a && !direct.includes(a));
+  if (direct.length + picks.length >= limit) return [...direct, ...picks].slice(0, limit);
+  // Too few guides cite this tool: fill with guides attached to tools in the same tool
+  // category, so every tool page links to 2-3 topically related articles.
+  const category = tools.find((t) => t.slug === toolSlug)?.category;
+  const siblings = new Set(tools.filter((t) => t.category === category && t.slug !== toolSlug).map((t) => t.slug));
+  // Guides in the tool's own topic first (e.g. nutrition guides for a nutrition tool), then
+  // other guides attached to sibling tools; newest first within each group.
+  const sameTopic = (a: Article) => (String(a.category) === String(category) ? 0 : 1);
+  const fill = category
+    ? all.filter((a) => !direct.includes(a) && !picks.includes(a) && linksTo(a, siblings)).sort((a, b) => sameTopic(a) - sameTopic(b) || byNewest(a, b))
+    : [];
+  return [...direct, ...picks, ...fill].slice(0, limit);
 }
 
 export { ARTICLES_PER_PAGE, articlePlainText, articleFaq } from '../data/articles';

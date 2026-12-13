@@ -7,7 +7,7 @@
  * supplied by the renderer, never by raw Markdown or CMS HTML.
  */
 
-import { normalizeInternalHref, SITE_ORIGIN } from './site-routes';
+import { normalizeInternalHref, SITE_ORIGIN } from './site-routes.ts';
 
 /** URL/anchor-safe slug from a heading or title. */
 export function slugify(input: string): string {
@@ -82,6 +82,11 @@ export function stripInline(md: string): string {
   return md
     .replace(/\*\*([^*]+)\*\*/g, '$1')
     .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
+}
+
+/** Plain text for JSON-LD: the words a reader sees, without bold, italic or link Markdown. */
+export function schemaText(md: string): string {
+  return stripInline(md).replace(/(^|[^*\w])\*([^*\s][^*]*?)\*(?=[^*\w]|$)/g, '$1$2');
 }
 
 /** Whole minutes at ~200 wpm, floored to a minimum of 1. */

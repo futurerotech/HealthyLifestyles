@@ -345,7 +345,9 @@
 }
 @media (max-width: 960px) {
   .wh-layout {
-    grid-template-columns: 1fr;
+    /* minmax(0, …): a plain 1fr track grows to its widest child (an embedded calculator),
+       which widened the whole page to ~478px on 390px phones. */
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -854,4 +856,12 @@
 .wh-pagination .is-disabled {
   opacity: 0.4;
   pointer-events: none;
+}
+
+/* Embedded Sleep Debt week grid: inside article padding the 7 day inputs get too narrow
+   for values like "6.5" on phones, so wrap to two rows there. */
+@media (max-width: 420px) {
+  .wh-prose .sleep-week {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }

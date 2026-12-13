@@ -7,6 +7,7 @@
  * plain `node --test` without transitive extensionless-import resolution.
  */
 import type { Article, ArticleBlock } from '../data/articles';
+import { schemaText } from './text.ts';
 
 /** Visible People-Also-Ask Q&A — the same extraction as data/articles' articleFaq. */
 function visibleFaq(article: Article): { q: string; a: string }[] {
@@ -39,7 +40,7 @@ export function buildFaqPage(article: Article): Record<string, unknown> | null {
     mainEntity: faq.map((f) => ({
       '@type': 'Question',
       name: f.q,
-      acceptedAnswer: { '@type': 'Answer', text: f.a },
+      acceptedAnswer: { '@type': 'Answer', text: schemaText(f.a) },
     })),
   };
 }

@@ -51,3 +51,27 @@ test('robots.txt Sitemap line uses the canonical www host', () => {
   const lines = read('public/robots.txt').split(/\r?\n/).filter((l) => /^sitemap:/i.test(l));
   assert.deepEqual(lines, ['Sitemap: https://www.healthylifesstyles.com/sitemap-index.xml']);
 });
+
+test('JSON-LD text is the visible wording: no bold, italic or link Markdown', async () => {
+  const { schemaText } = await import('../../../src/lib/text.ts');
+  assert.equal(schemaText('A positive number is sleep *debt*. **Bold** [NIH](https://x.gov) and *two words*.'), 'A positive number is sleep debt. Bold NIH and two words.');
+  assert.equal(schemaText('2*3*4 stays arithmetic'), '2*3*4 stays arithmetic');
+  assert.match(read('src/pages/wellness-hub/[...path].astro'), /text: schemaText\(s\.text\)/);
+  assert.match(read('src/lib/article-schema.ts'), /acceptedAnswer: \{ '@type': 'Answer', text: schemaText\(f\.a\) \}/);
+});
+
+test('tool pages fill guides from same-category tools when fewer than 3 cite the tool', () => {
+  const src = read('src/lib/cms.ts');
+  assert.match(src, /if \(direct\.length >= limit\) return direct\.slice\(0, limit\);/);
+  assert.match(src, /t\.category === category && t\.slug !== toolSlug/);
+  assert.match(src, /TOOL_GUIDE_PICKS\[toolSlug\]/);
+  const picks = read('src/data/tool-guides.ts');
+  for (const tool of ['water-intake-calculator', 'muscle-preservation-calculator', 'alcohol-calorie-calculator', 'ffmi-calculator', 'running-pace-calculator', 'vitamin-d-sun-calculator', 'diabetes-risk-calculator', 'lifestyle-age-test']) {
+    assert.match(picks, new RegExp(`'${tool}': \['[a-z0-9-]+', '[a-z0-9-]+'\]`), tool);
+  }
+});
+
+test('mobile article grid cannot be widened by an embedded calculator', () => {
+  const css = read('src/styles/wellness-hub.css');
+  assert.match(css, /\.wh-layout \{\s*\/\*[\s\S]*?\*\/\s*grid-template-columns: minmax\(0, 1fr\);/);
+});
