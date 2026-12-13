@@ -183,11 +183,15 @@ function SleepDebtCalc() {
   const T = parseFloat(target) || 0;
   const actuals = days.map((d) => parseFloat(d) || 0);
   const totalActual = actuals.reduce((a, b) => a + b, 0);
-  const debt = T * 7 - totalActual;
+  // Whole minutes absorb float noise from typed decimals. A shortfall of up to 3 minutes
+  // (0.05 h, the original tolerance) still counts as "Well rested"; small values show minutes.
+  const debtMin = Math.round((T * 7 - totalActual) * 60);
+  const WELL_RESTED_TOLERANCE_MIN = 3;
+  const debt = debtMin / 60;
   const avg = totalActual / 7;
   const nightsBelow = actuals.filter((a) => a < T).length;
 
-  const inDebt = debt > 0.05;
+  const inDebt = debtMin > WELL_RESTED_TOLERANCE_MIN;
   let badge: { label: string; color: string };
   if (!inDebt) badge = { label: 'Well rested', color: '#16a34a' };
   else if (debt < 5) badge = { label: 'Mild sleep debt', color: '#f59e0b' };
@@ -249,7 +253,7 @@ function SleepDebtCalc() {
         ) : (<>
         <div class="calc__headline">
           <span class="calc__result-label">Weekly sleep {inDebt ? 'debt' : 'balance'}</span>
-          <span class="calc__value">{round1(Math.abs(debt))} hrs</span>
+          <span class="calc__value">{Math.abs(debtMin) < 6 ? `${Math.abs(debtMin)} min` : `${round1(Math.abs(debt))} hrs`}</span>
           <span class="calc__badge" style={`--badge:${badge.color}`}>{badge.label}</span>
         </div>
         <dl class="calc__rows">

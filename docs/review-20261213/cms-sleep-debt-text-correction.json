@@ -1,0 +1,43 @@
+{
+  "status": "PREPARED, NOT APPLIED. Owner approves any CMS write separately.",
+  "article": {
+    "id": 58,
+    "slug": "how-much-sleep-debt-do-you-have-weekly-recovery",
+    "url": "https://www.healthylifesstyles.com/wellness-hub/how-much-sleep-debt-do-you-have-weekly-recovery"
+  },
+  "calculatorRule": "Shortfall of 3 minutes (0.05 h) or less, zero, or a surplus = 'Well rested' (weekly balance). More than 3 minutes and under 5 hours = 'Mild sleep debt'. 5 hours or more = 'High sleep debt'. Source: src/islands/SleepCalculator.tsx, WELL_RESTED_TOLERANCE_MIN = 3, branch review/live-seo-trust-fixes-20261213.",
+  "evidence": "Current text read on 2026-12-13 from the live page HTML and from the read-only local copy hls_public_copy_20261125_213612_576a62b9 (identical). Re-read the article in the CMS admin before applying: if any 'before' string differs, stop.",
+  "edits": [
+    {
+      "where": "layout block #18 (text, block id 6ad39659eb91480f2912d49c), section 'What Do the Calculator's Badges and Negative Balances Mean?'",
+      "before": "The calculator displays *Well rested* when debt is no greater than 0.05 hours; *Mild sleep debt* when it exceeds 0.05 but is below five hours; and *High sleep debt* when it is five hours or more.",
+      "after": "The calculator displays *Well rested* when the weekly shortfall is 3 minutes (0.05 hours) or less, including a zero or negative result; *Mild sleep debt* when the shortfall is more than 3 minutes but below five hours; and *High sleep debt* when it is five hours or more."
+    },
+    {
+      "where": "layout block #12 (text, block id 6ad39659eb91480f2912d48e), section 'How Does the Sleep Debt Calculator Work?'",
+      "before": "A positive number is reported as sleep *debt*. A zero or negative difference is displayed as a sleep *balance*.",
+      "after": "A shortfall of more than 3 minutes is reported as sleep *debt*. A shortfall of 3 minutes or less, zero, or a negative difference is displayed as a sleep *balance*."
+    },
+    {
+      "where": "layout block #18 table 'Current program labels and important caveats', row 1, column 'Calculated weekly difference' (articles_texts id 3745, path layout.18.rows.0.cells, order 1)",
+      "before": "Zero or a negative result",
+      "after": "3 minutes (0.05 hours) or less, zero, or a negative result"
+    },
+    {
+      "where": "same table, row 2, column 1 (articles_texts id 3748, path layout.18.rows.1.cells, order 1)",
+      "before": "More than 0.05 and less than 5 hours",
+      "after": "More than 3 minutes (0.05 hours) and less than 5 hours"
+    },
+    {
+      "where": "People also ask item 'Why does the calculator say Well rested after short weekdays?' (block item id 6ad39659eb91480f2912d4dd). Also feeds the FAQPage JSON-LD.",
+      "before": "Long nights later in the week can offset shorter nights arithmetically, creating zero or negative debt and a Well rested label.",
+      "after": "Long nights later in the week can offset shorter nights arithmetically, leaving a shortfall of 3 minutes or less, zero, or a surplus, and a Well rested label."
+    }
+  ],
+  "unchanged": [
+    "Block 6ad39659eb91480f2912d4a2 (12 h weekend example: 3.0-hour balance, Well rested) stays correct.",
+    "List item 6ad39659eb91480f2912d4d5 ('Confusing a negative debt with a negative health risk') stays correct."
+  ],
+  "apply": "Payload admin > Articles > id 58: edit only the five strings above, keep everything else, then Save (publish). The frontend picks up the change on the next build; deploy only after the owner writes 'merge and deploy'.",
+  "verify": "After the rebuild, the live page must contain none of: 'no greater than 0.05 hours', 'Zero or a negative result', 'creating zero or negative debt'. FAQPage JSON-LD must carry the new PAA answer."
+}

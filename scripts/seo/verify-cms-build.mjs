@@ -167,7 +167,8 @@ try {
     checkExternalLinks(page, auditedCitation, 'noopener', 2);
     checkExternalLinks(page, wrongCitation, 'noopener nofollow', 2);
     checkExternalLinks(page, commercialLink, 'noopener nofollow', 1);
-    checkExternalLinks(await html(prefix + knownPath), auditedCitation, 'noopener nofollow', 1);
+    // Body link + its automatic Sources entry; both stay nofollow because the citation is not reviewed for this article.
+    checkExternalLinks(await html(prefix + knownPath), auditedCitation, 'noopener nofollow', 2);
   }
   // Product suggestions are untagged search links: no affiliate claim, no rel=sponsored (Phase 9 §13.2).
   assert.match(bodyFat, /href="https:\/\/www\.amazon\.com\/s\?k=[^"]*" target="_blank" rel="nofollow noopener"/, 'Untagged product links must be nofollow and not sponsored');

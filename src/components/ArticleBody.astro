@@ -18,6 +18,7 @@ import PageRenderer from './blocks/PageRenderer.astro';
 import type { Article } from '../data/articles';
 import { renderInline, safeLinkAttributes, slugify, readingTimeMinutes, formatDate } from '../lib/text';
 import { editorialLinkPolicy } from '../data/editorial-citations';
+import { articleSourcesWithBodyCitations } from '../lib/article-sources';
 
 interface Props {
   article: Article;
@@ -36,6 +37,7 @@ const [category, related, tools, allCats] = await Promise.all([
   ),
   getCategories(),
 ]);
+const sources = articleSourcesWithBodyCitations(article.body, article.sources, citationPolicy.approvedCitationUrls);
 const minutes = readingTimeMinutes(articlePlainText(article));
 const sidebarTools = tools;
 const catLookup = Object.fromEntries(allCats.map((c) => [c.slug, c]));
@@ -189,7 +191,7 @@ const calloutIcon: Record<string, string> = { info: 'book', tip: 'zap', warning:
                   {block.items.map((qa) => (
                     <details>
                       <summary>
-                        <span>{qa.q}</span>
+                        <h3 class="wh-paa__q">{qa.q}</h3>
                         <Icon name="chevron-down" size={20} class="wh-paa__chev" />
                       </summary>
                       <p set:html={renderInline(qa.a, citationPolicy)} />
@@ -202,11 +204,11 @@ const calloutIcon: Record<string, string> = { info: 'book', tip: 'zap', warning:
         })}
       </div>
 
-      {article.sources.length > 0 && (
+      {sources.length > 0 && (
         <section class="wh-sources" aria-labelledby="wh-sources-title">
           <h2 id="wh-sources-title">Sources</h2>
           <ol>
-            {article.sources.map((s) => {
+            {sources.map((s) => {
               const link = safeLinkAttributes(s.url, citationPolicy);
               return <li>{link ? <a {...link}>{s.citation}</a> : s.citation}</li>;
             })}

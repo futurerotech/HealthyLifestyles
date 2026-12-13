@@ -671,6 +671,12 @@
   font-weight: 700;
   list-style: none;
 }
+/* Questions are real H3s for outline/SEO; keep the summary's compact look. */
+.wh-prose .wh-paa__q {
+  margin: 0;
+  font: inherit;
+  color: inherit;
+}
 .wh-paa summary::-webkit-details-marker {
   display: none;
 }
