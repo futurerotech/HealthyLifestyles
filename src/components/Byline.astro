@@ -35,6 +35,12 @@ const r = assignedReviewer(reviewer, allAuthors);
         Medically reviewed by <a href={`/author/${r.slug}`}>{r.name}</a>{r.credential ? `, ${r.credential}` : ''}
       </>
     )}
+    {!r && (
+      <>
+        <span class="byline__sep" aria-hidden="true">·</span>
+        <span class="byline__review">Not medically reviewed</span>
+      </>
+    )}
     {updated && (
       <>
         <span class="byline__sep" aria-hidden="true">·</span>
@@ -63,6 +69,9 @@ const r = assignedReviewer(reviewer, allAuthors);
   .byline__sep {
     margin: 0 0.35rem;
     color: var(--border);
+  }
+  .byline__review {
+    white-space: nowrap;
   }
   .byline__updated {
     display: inline-flex;
