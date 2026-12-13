@@ -183,15 +183,15 @@ function SleepDebtCalc() {
   const T = parseFloat(target) || 0;
   const actuals = days.map((d) => parseFloat(d) || 0);
   const totalActual = actuals.reduce((a, b) => a + b, 0);
-  // Whole minutes: the published wording is "zero or negative debt = Well rested", so any
-  // positive shortfall of a minute or more counts as debt (the old > 0.05 h cut-off labelled
-  // up to 3 minutes of debt "Well rested"). Rounding also absorbs float noise from typed decimals.
+  // Whole minutes absorb float noise from typed decimals. A shortfall of up to 3 minutes
+  // (0.05 h, the original tolerance) still counts as "Well rested"; small values show minutes.
   const debtMin = Math.round((T * 7 - totalActual) * 60);
+  const WELL_RESTED_TOLERANCE_MIN = 3;
   const debt = debtMin / 60;
   const avg = totalActual / 7;
   const nightsBelow = actuals.filter((a) => a < T).length;
 
-  const inDebt = debtMin > 0;
+  const inDebt = debtMin > WELL_RESTED_TOLERANCE_MIN;
   let badge: { label: string; color: string };
   if (!inDebt) badge = { label: 'Well rested', color: '#16a34a' };
   else if (debt < 5) badge = { label: 'Mild sleep debt', color: '#f59e0b' };

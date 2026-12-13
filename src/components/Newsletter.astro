@@ -35,6 +35,13 @@ const inputId = `nl-email-${variant}`;
       Subscribe <Icon name="arrow-right" size={16} />
     </button>
   </div>
+  {/* Consent notice "newsletter-form-v1": /api/subscribe attests this exact notice to the CMS
+      (consentNoticeVersion), so it must stay visible next to the button. Change the
+      version in both places if the wording changes. */}
+  <p class="newsletter__notice" data-consent-notice="newsletter-form-v1">
+    By subscribing you agree to receive occasional newsletter emails. Unsubscribe any time
+    with the link in every email. See our <a href="/privacy">Privacy Policy</a>.
+  </p>
   <p class="newsletter__status" data-newsletter-status role="status" aria-live="polite"></p>
 </form>
 
@@ -152,6 +159,20 @@ const inputId = `nl-email-${variant}`;
     cursor: not-allowed;
   }
 
+  .newsletter__notice {
+    flex-basis: 100%;
+    margin: 0.4rem 0 0;
+    font-size: 0.78rem;
+    line-height: 1.45;
+    color: var(--muted);
+  }
+  .newsletter__notice a {
+    color: inherit;
+    text-decoration: underline;
+  }
+  .newsletter--footer .newsletter__notice {
+    color: #94a3b8;
+  }
   .newsletter__status {
     margin: 0;
     font-size: 0.88rem;

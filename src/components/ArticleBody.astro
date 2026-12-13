@@ -37,7 +37,7 @@ const [category, related, tools, allCats] = await Promise.all([
   ),
   getCategories(),
 ]);
-const sources = articleSourcesWithBodyCitations(article.body, article.sources);
+const sources = articleSourcesWithBodyCitations(article.body, article.sources, citationPolicy.approvedCitationUrls);
 const minutes = readingTimeMinutes(articlePlainText(article));
 const sidebarTools = tools;
 const catLookup = Object.fromEntries(allCats.map((c) => [c.slug, c]));

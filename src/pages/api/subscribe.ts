@@ -7,6 +7,11 @@ export const prerender = false;
 // a cross-site page must not be able to sign someone else up.
 const ALLOWED_ORIGINS = new Set<string>(['https://www.healthylifesstyles.com']);
 
+// Only the page path is kept: a Referer query string can carry campaign tags or personal data.
+const pagePath = (referer: string | null) => {
+  try { return referer ? new URL(referer).pathname : ''; } catch { return ''; }
+};
+
 export const POST: APIRoute = async ({ request }) => {
   if (!ALLOWED_ORIGINS.has(request.headers.get('origin') || '')) {
     return Response.json({ ok: false, message: 'Origin not allowed.' }, { status: 403 });
@@ -48,7 +53,7 @@ export const POST: APIRoute = async ({ request }) => {
         name: name || undefined,
         interests: interests || undefined,
         source: 'web-form',
-        metadata: metadata || { sourcePage: request.headers.get('referer') || '' },
+        metadata: metadata || { sourcePage: pagePath(request.headers.get('referer')) },
       }),
     });
 
