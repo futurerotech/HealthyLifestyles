@@ -1,0 +1,70 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+// Double opt-in confirmation page. The link in the confirmation email carries a signed
+// token (?t=…); nothing happens until the person presses the button, so link scanners and
+// prefetchers cannot confirm a subscription. No email address is shown, stored or sent.
+---
+
+<BaseLayout
+  title="Confirm your newsletter subscription | HealthyLifeStyles"
+  description="Confirm that you want to receive the HealthyLifeStyles newsletter."
+  noindex={true}
+  noHeaderAd={true}
+>
+  <section class="section">
+    <div class="container container-narrow confirm">
+      <h1>Confirm your subscription</h1>
+      <div data-confirm-ready hidden>
+        <p class="lead">Press the button to confirm that you want occasional newsletter emails from HealthyLifeStyles.</p>
+        <button type="button" class="btn btn-primary" data-confirm-button>Confirm subscription</button>
+      </div>
+      <p class="lead" data-confirm-missing>
+        This page needs the confirmation link from our email. If you did not sign up, ignore that email:
+        nothing is sent unless you confirm.
+      </p>
+      <p class="confirm__status" role="status" aria-live="polite" data-confirm-status></p>
+      <p class="confirm__note">
+        You can unsubscribe at any time with the link in every email. See our
+        <a href="/privacy">Privacy Policy</a> for how we handle email addresses.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .confirm { padding-block: 2rem; }
+  .confirm__status { min-height: 1.5em; font-weight: 600; }
+  .confirm__note { color: var(--muted); font-size: 0.92rem; }
+</style>
+
+<script>
+  const token = new URLSearchParams(location.search).get('t');
+  const ready = document.querySelector<HTMLElement>('[data-confirm-ready]');
+  const missing = document.querySelector<HTMLElement>('[data-confirm-missing]');
+  const status = document.querySelector<HTMLElement>('[data-confirm-status]');
+  const button = document.querySelector<HTMLButtonElement>('[data-confirm-button]');
+  if (token && ready && missing) {
+    ready.hidden = false;
+    missing.hidden = true;
+    // Remove the token from the address bar so it is not kept in history or shared by accident.
+    history.replaceState(null, '', location.pathname);
+  }
+  button?.addEventListener('click', async () => {
+    if (!token || !status) return;
+    button.disabled = true;
+    status.textContent = 'Working…';
+    try {
+      const res = await fetch('/api/confirm', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ token }),
+      });
+      const data = await res.json().catch(() => ({}));
+      status.textContent = data.message || 'Confirmation is temporarily unavailable. Please try again later.';
+      if (!res.ok && res.status >= 500) button.disabled = false;
+    } catch {
+      status.textContent = 'Confirmation is temporarily unavailable. Please try again later.';
+      button.disabled = false;
+    }
+  });
+</script>

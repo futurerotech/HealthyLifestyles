@@ -1,0 +1,481 @@
+{
+  "status": "PREPARED, NOT APPLIED. CMS Tools > SEO fields (metaTitle / metaDescription). Owner approves any CMS write.",
+  "source": "Current = live-equivalent build of main 2026-12-13 (CMS seo.* overrides authored copy). Proposed = audited authored copy already in the repo (src/data/*-content.ts).",
+  "count": 56,
+  "edits": [
+    {
+      "slug": "blue-light-exposure-estimator",
+      "currentTitle": "Blue Light Exposure Estimator — Evening Screen Habits & Sleep",
+      "currentTitleLength": 61,
+      "proposedTitle": "Blue Light Exposure Estimator: Evening Screens & Sleep",
+      "proposedTitleLength": 54,
+      "note": "over-length (only title above 60 chars site-wide); set in CMS Tools > SEO metaTitle"
+    },
+    {
+      "slug": "alcohol-calorie-calculator",
+      "currentTitle": "Alcohol Calorie Calculator",
+      "proposedTitle": "Alcohol Calorie Calculator (Weekly & Yearly)",
+      "proposedTitleLength": 44,
+      "currentDescription": "Add up the hidden calories in your weekly drinks — per week, month, and year.",
+      "proposedDescription": "Estimate weekly, monthly and yearly beverage calories from alcohol. No predicted fat gain or risk-free drinking threshold.",
+      "proposedDescriptionLength": 122
+    },
+    {
+      "slug": "alcohol-units-calculator",
+      "currentTitle": "Alcohol Units Calculator",
+      "proposedTitle": "Alcohol Units Calculator (Weekly Units)",
+      "proposedTitleLength": 39,
+      "currentDescription": "Convert your weekly drinks into units and check low-risk guidelines.",
+      "proposedDescription": "Convert your weekly beer, wine and spirits into alcohol units and check them against low-risk drinking guidelines. Educational, no signup.",
+      "proposedDescriptionLength": 138
+    },
+    {
+      "slug": "blood-pressure-checker",
+      "currentTitle": "Blood Pressure Checker",
+      "proposedTitle": "Blood Pressure Category Checker (AHA)",
+      "proposedTitleLength": 37,
+      "currentDescription": "See which AHA blood-pressure category your reading falls into.",
+      "proposedDescription": "Enter your systolic and diastolic numbers to see your American Heart Association blood pressure category, from Normal to severe hypertension. Free.",
+      "proposedDescriptionLength": 147
+    },
+    {
+      "slug": "bmi-calculator",
+      "currentTitle": "BMI Calculator",
+      "proposedTitle": "Free BMI Calculator (Metric & Imperial)",
+      "proposedTitleLength": 39,
+      "currentDescription": "Check your body mass index and what your healthy weight range looks like.",
+      "proposedDescription": "Calculate your BMI instantly and see your WHO weight category and healthy weight range. Free, accurate, metric or imperial — no signup.",
+      "proposedDescriptionLength": 135
+    },
+    {
+      "slug": "bmr-calculator",
+      "currentTitle": "BMR Calculator",
+      "proposedTitle": "BMR Calculator – Mifflin-St Jeor Equation",
+      "proposedTitleLength": 41,
+      "currentDescription": "Calculate the calories your body burns completely at rest.",
+      "proposedDescription": "Find your Basal Metabolic Rate with the accurate Mifflin-St Jeor formula, plus daily calorie needs for your activity level. Free, metric or imperial.",
+      "proposedDescriptionLength": 149
+    },
+    {
+      "slug": "body-fat-calculator",
+      "currentTitle": "Body Fat Calculator",
+      "proposedTitle": "Body Fat Calculator – U.S. Navy Method",
+      "proposedTitleLength": 38,
+      "currentDescription": "Estimate your body fat percentage using the U.S. Navy method.",
+      "proposedDescription": "Estimate your body fat percentage with the U.S. Navy tape method using a few measurements. Free, metric or imperial, with category and gauge.",
+      "proposedDescriptionLength": 141
+    },
+    {
+      "slug": "box-breathing-timer",
+      "currentTitle": "Box Breathing Timer",
+      "proposedTitle": "Box Breathing Timer (4-4-4-4 & 4-7-8)",
+      "proposedTitleLength": 37,
+      "currentDescription": "A guided 4-4-4-4 and 4-7-8 breathing tool to help you calm down.",
+      "proposedDescription": "A free guided breathing timer with animated 4-4-4-4 box breathing and 4-7-8 techniques to help you calm down and relax. No signup.",
+      "proposedDescriptionLength": 130
+    },
+    {
+      "slug": "burnout-self-check",
+      "currentTitle": "Burnout Self-Check",
+      "proposedTitle": "Burnout Self-Check (Reflective)",
+      "proposedTitleLength": 31,
+      "currentDescription": "A gentle reflection on energy and workload — and where to get support.",
+      "proposedDescription": "A private, reflective self-check on exhaustion, energy and workload — with encouragement to seek support. Not a diagnosis or clinical assessment.",
+      "proposedDescriptionLength": 145
+    },
+    {
+      "slug": "caffeine-curfew-calculator",
+      "currentTitle": "Caffeine Curfew Calculator",
+      "proposedTitle": "Caffeine Cutoff Calculator – Stop Coffee Time",
+      "proposedTitleLength": 45,
+      "currentDescription": "See when to stop caffeine and how to time light for better sleep — with a shareable daily timeline.",
+      "proposedDescription": "Find your caffeine curfew — when to stop coffee before bed (≈5-hour half-life) — plus morning-light and screen-cutoff timing for better sleep. Free.",
+      "proposedDescriptionLength": 148
+    },
+    {
+      "slug": "caffeine-intake-calculator",
+      "currentTitle": "Caffeine Intake Calculator",
+      "proposedTitle": "Caffeine Calculator — Daily Intake vs 400 mg",
+      "proposedTitleLength": 44,
+      "currentDescription": "Add up your daily caffeine from coffee, tea, and energy drinks vs the ~400 mg safe limit.",
+      "proposedDescription": "Add up your daily caffeine from coffee, tea, and energy drinks and see how it compares to the ~400 mg safe daily limit. Free caffeine tracker.",
+      "proposedDescriptionLength": 142
+    },
+    {
+      "slug": "calorie-calculator",
+      "currentTitle": "Calorie Calculator",
+      "proposedTitle": "Calorie Calculator – Daily TDEE & Goals",
+      "proposedTitleLength": 39,
+      "currentDescription": "Find your daily calorie target (TDEE) for losing, maintaining, or gaining weight.",
+      "proposedDescription": "Calculate your daily calories (TDEE) with the Mifflin-St Jeor formula, plus targets to lose, maintain, or gain weight. Free, metric or imperial.",
+      "proposedDescriptionLength": 144
+    },
+    {
+      "slug": "calorie-deficit-calculator",
+      "currentTitle": "Calorie Deficit Calculator",
+      "proposedTitle": "Calorie Deficit Calculator (Lose Weight)",
+      "proposedTitleLength": 40,
+      "currentDescription": "See the daily deficit needed to lose a target weight by your chosen date.",
+      "proposedDescription": "Work out the daily calorie deficit to lose a set amount of weight by your target date, using the 3,500-kcal rule — with a built-in safety check.",
+      "proposedDescriptionLength": 144
+    },
+    {
+      "slug": "calories-burned-calculator",
+      "currentTitle": "Calories Burned Calculator",
+      "proposedTitle": "Calories Burned Calculator — Gross vs Above-Rest METs",
+      "proposedTitleLength": 53,
+      "currentDescription": "Estimate calories burned by activity using MET values and your weight.",
+      "proposedDescription": "Estimate gross activity energy and illustrative above-rest calories for exercise using MET values, weight and duration. Includes metric/imperial inputs.",
+      "proposedDescriptionLength": 152
+    },
+    {
+      "slug": "diabetes-risk-calculator",
+      "currentDescription": "A non-diagnostic diabetes risk band — and why to get screened.",
+      "proposedDescription": "Explore factors linked to type 2 diabetes with illustrative points, not a validated screening risk score. Learn about laboratory testing.",
+      "proposedDescriptionLength": 137
+    },
+    {
+      "slug": "due-date-calculator",
+      "currentTitle": "Pregnancy Due Date Calculator",
+      "proposedTitle": "Pregnancy Due Date Calculator (Naegele)",
+      "proposedTitleLength": 39,
+      "currentDescription": "Estimate your due date from your last period, conception, or IVF transfer.",
+      "proposedDescription": "Estimate your due date from your last period, conception date, or IVF transfer. See your current week and trimester. Free, no signup.",
+      "proposedDescriptionLength": 133
+    },
+    {
+      "slug": "gad-7-anxiety-screener",
+      "currentDescription": "Take the GAD-7, a validated anxiety screening questionnaire. 7 questions, 2 minutes. Not a diagnosis",
+      "proposedDescription": "Take the GAD-7, a validated anxiety screening questionnaire. 7 questions, 2 minutes. Not a diagnosis — share results with your doctor. Crisis resources included.",
+      "proposedDescriptionLength": 161,
+      "note": "authored value also outside 30-60 / 120-160; review wording"
+    },
+    {
+      "slug": "heart-disease-risk-calculator",
+      "currentDescription": "An educational lifestyle-based heart risk estimate — not a diagnosis.",
+      "proposedDescription": "Review five heart-health factors using illustrative points, not a validated heart disease risk score. Ask your clinician about AHA PREVENT.",
+      "proposedDescriptionLength": 139
+    },
+    {
+      "slug": "ideal-weight-calculator",
+      "currentTitle": "Ideal Weight Calculator",
+      "proposedTitle": "Ideal Weight Calculator (BMI + Devine)",
+      "proposedTitleLength": 38,
+      "currentDescription": "See your healthy weight range from BMI and the Devine formula.",
+      "proposedDescription": "See your healthy weight range from the BMI method and the Devine clinical formula. Free ideal weight calculator in metric or imperial — no signup.",
+      "proposedDescriptionLength": 146
+    },
+    {
+      "slug": "intermittent-fasting-calculator",
+      "currentDescription": "Pick a protocol (16:8, 18:6, OMAD, 5:2), set your eating window, and run a live fasting timer.",
+      "proposedDescription": "Free intermittent fasting calculator: pick 16:8, 18:6, OMAD or 5:2, set your eating window, and run a live fasting timer. Educational, not medical advice.",
+      "proposedDescriptionLength": 154
+    },
+    {
+      "slug": "keto-calculator",
+      "currentTitle": "Keto Calculator",
+      "proposedTitle": "Keto Calculator – Macros & Net Carbs",
+      "proposedTitleLength": 36,
+      "currentDescription": "Get your ketogenic macros (70/25/5) and daily net carb limit.",
+      "proposedDescription": "Calculate your ketogenic macros — about 70% fat, 25% protein, 5% carbs — plus your daily net carb cap. Free keto calculator, metric or imperial.",
+      "proposedDescriptionLength": 144
+    },
+    {
+      "slug": "lean-body-mass-calculator",
+      "currentTitle": "Lean Body Mass Calculator",
+      "proposedTitle": "Lean Body Mass Calculator (Boer Formula)",
+      "proposedTitleLength": 40,
+      "currentDescription": "Find how much of your weight is muscle, bone, and organs — not fat.",
+      "proposedDescription": "Estimate fat-free body mass using Boer (1984), with safeguards when a regression gives a physically impossible result. Educational, not clinical.",
+      "proposedDescriptionLength": 145
+    },
+    {
+      "slug": "lifestyle-age-test",
+      "currentTitle": "Lifestyle Age Test",
+      "proposedTitle": "Lifestyle Age Test – Free Body Age Estimate",
+      "proposedTitleLength": 43,
+      "currentDescription": "See how your habits may be aging your body vs your real age — an educational, shareable estimate.",
+      "proposedDescription": "A free, educational lifestyle age test: see how your daily habits may be aging your body vs your real age. Not a biological-age or medical measurement.",
+      "proposedDescriptionLength": 151
+    },
+    {
+      "slug": "macro-calculator",
+      "currentTitle": "Macro Calculator",
+      "proposedTitle": "Macro Calculator – Protein, Carbs & Fat",
+      "proposedTitleLength": 39,
+      "currentDescription": "Split your calories into protein, carbs, and fat that fit your goal.",
+      "proposedDescription": "Split your daily calories into protein, carbs, and fat for cutting, maintaining, or bulking. Free macro calculator with grams and a visual breakdown.",
+      "proposedDescriptionLength": 149
+    },
+    {
+      "slug": "max-heart-rate-calculator",
+      "currentTitle": "Max Heart Rate Calculator",
+      "proposedTitle": "Max Heart Rate Calculator (220 − Age & Tanaka)",
+      "proposedTitleLength": 46,
+      "currentDescription": "Estimate your maximum heart rate from your age.",
+      "proposedDescription": "Estimate your maximum heart rate from your age using the 220 − age and Tanaka formulas. Free, instant max heart rate calculator — no signup.",
+      "proposedDescriptionLength": 140
+    },
+    {
+      "slug": "meal-plan-generator",
+      "currentTitle": "7-Day Meal Plan Generator",
+      "proposedTitle": "Free 7-Day Meal Plan Generator (Any Diet)",
+      "proposedTitleLength": 41,
+      "currentDescription": "Turn your calorie and macro targets into a free, personalized week of meals with a grocery list.",
+      "proposedDescription": "Build a free, personalized 7-day meal plan from your calorie and macro targets — high-protein, keto, vegan or Mediterranean — with a grocery list.",
+      "proposedDescriptionLength": 146
+    },
+    {
+      "slug": "metabolic-age-calculator",
+      "currentTitle": "Metabolic Age Calculator",
+      "proposedTitle": "Metabolic Age Calculator (BMR Illustration)",
+      "proposedTitleLength": 43,
+      "currentDescription": "Estimate your metabolic age from your BMR vs the average for your age (illustrative).",
+      "proposedDescription": "See a fictional BMR-based age index with transparent assumptions. It does not measure metabolic health or biological age.",
+      "proposedDescriptionLength": 121
+    },
+    {
+      "slug": "muscle-preservation-calculator",
+      "currentDescription": "Keep muscle while losing weight — get your protein target, a muscle-loss risk check, and an action plan.",
+      "proposedDescription": "Keep muscle while losing weight: your protein target, a muscle-loss risk check, and an action plan for any calorie deficit. Not medical advice.",
+      "proposedDescriptionLength": 143
+    },
+    {
+      "slug": "nap-calculator",
+      "currentTitle": "Nap Calculator",
+      "proposedTitle": "Nap Calculator – Power Nap & Cycle Timing",
+      "proposedTitleLength": 41,
+      "currentDescription": "Get the ideal wake-up time for a power nap or a full sleep cycle.",
+      "proposedDescription": "Find when to wake from a nap — 10–20 minutes for a power nap or 90 minutes for a full cycle — and avoid groggy mid-nap waking. Free, no signup.",
+      "proposedDescriptionLength": 143
+    },
+    {
+      "slug": "one-rep-max-calculator",
+      "currentTitle": "One-Rep Max Calculator",
+      "proposedTitle": "One-Rep Max Calculator (Epley & Brzycki)",
+      "proposedTitleLength": 40,
+      "currentDescription": "Estimate your 1RM with Epley and Brzycki, plus a full % training table.",
+      "proposedDescription": "Estimate your one-rep max from a set with the Epley and Brzycki formulas, plus a 50–100% training table. Free 1RM calculator, no signup.",
+      "proposedDescriptionLength": 136
+    },
+    {
+      "slug": "ovulation-calculator",
+      "currentTitle": "Ovulation Calculator",
+      "proposedTitle": "Ovulation & Fertile Window Calculator",
+      "proposedTitleLength": 37,
+      "currentDescription": "Predict your ovulation and fertile window from your cycle length.",
+      "proposedDescription": "Predict your ovulation day and 6-day fertile window from your last period and cycle length. Free ovulation calculator — no signup.",
+      "proposedDescriptionLength": 130
+    },
+    {
+      "slug": "period-calculator",
+      "currentTitle": "Period Calculator",
+      "proposedTitle": "Period Calculator – Predict Next 3 Cycles",
+      "proposedTitleLength": 41,
+      "currentDescription": "Predict your next three periods from your cycle length.",
+      "proposedDescription": "Predict the start dates of your next three periods from your last period and cycle length. Free period and menstrual cycle calculator.",
+      "proposedDescriptionLength": 134
+    },
+    {
+      "slug": "phq-9-depression-screener",
+      "currentDescription": "Take the PHQ-9, a validated depression screening questionnaire. 9 questions, 2 minutes. Not a diagnosis",
+      "proposedDescription": "Take the PHQ-9, a validated depression screening questionnaire. 9 questions, 2 minutes. Not a diagnosis — share results with your doctor. Crisis resources included.",
+      "proposedDescriptionLength": 164,
+      "note": "authored value also outside 30-60 / 120-160; review wording"
+    },
+    {
+      "slug": "pregnancy-week-calculator",
+      "currentTitle": "Pregnancy Week-by-Week",
+      "proposedTitle": "Pregnancy Week-by-Week Calculator",
+      "proposedTitleLength": 33,
+      "currentDescription": "See your current gestational week and what’s developing right now.",
+      "proposedDescription": "Enter your last period to see your current pregnancy week, trimester, and what is developing right now. Free week-by-week pregnancy tracker.",
+      "proposedDescriptionLength": 140
+    },
+    {
+      "slug": "pregnancy-weight-gain-calculator",
+      "currentDescription": "See your recommended weight-gain range by pre-pregnancy BMI (IOM).",
+      "proposedDescription": "Compare singleton pregnancy weight change and BMI-based IOM total and trimester reference ranges. No weekly target or medical diagnosis.",
+      "proposedDescriptionLength": 136
+    },
+    {
+      "slug": "protein-intake-calculator",
+      "currentTitle": "Protein Intake Calculator",
+      "proposedTitle": "Protein Intake Calculator (g per day)",
+      "proposedTitleLength": 37,
+      "currentDescription": "Get your daily protein target based on body weight and activity.",
+      "proposedDescription": "Find your daily protein target from body weight and activity — from 0.8 g/kg for general health up to 2.2 g/kg for athletes. Free, metric or imperial.",
+      "proposedDescriptionLength": 150
+    },
+    {
+      "slug": "resting-heart-rate-checker",
+      "currentTitle": "Resting Heart Rate Checker",
+      "proposedTitle": "Resting Heart Rate Checker – Is Yours Healthy?",
+      "proposedTitleLength": 46,
+      "currentDescription": "Compare your resting heart rate against healthy age and sex benchmarks.",
+      "proposedDescription": "Compare your resting pulse with the usual adult 60–100 bpm reference and an illustrative age- and sex-adjusted fitness scale. Not a diagnosis.",
+      "proposedDescriptionLength": 142
+    },
+    {
+      "slug": "running-pace-calculator",
+      "currentTitle": "Running Pace Calculator",
+      "proposedTitle": "Running Pace Calculator (with Splits)",
+      "proposedTitleLength": 37,
+      "currentDescription": "Solve pace, finish time, or distance — and see your splits.",
+      "proposedDescription": "Calculate running pace, finish time, or distance from the other two, with cumulative split checkpoints. Converts km and miles without relabeling the run.",
+      "proposedDescriptionLength": 153
+    },
+    {
+      "slug": "sitting-disease-reversal-calculator",
+      "currentDescription": "Offset desk time with micro-breaks and extra NEAT steps — get a personalized movement recipe.",
+      "proposedDescription": "Explore optional breaks and step ideas for a sitting day. No step count can guarantee reversal of sitting-related health effects; calorie numbers are approximate.",
+      "proposedDescriptionLength": 162,
+      "note": "authored value also outside 30-60 / 120-160; review wording"
+    },
+    {
+      "slug": "sleep-calculator",
+      "currentTitle": "Sleep Calculator",
+      "proposedTitle": "Sleep Calculator – Best Bedtime by Cycles",
+      "proposedTitleLength": 41,
+      "currentDescription": "Find the best bedtime or wake-up time using 90-minute sleep cycles.",
+      "proposedDescription": "Find the best time to sleep or wake using 90-minute sleep cycles. Enter your wake-up time or bedtime for cycle-based suggestions. Free, no signup.",
+      "proposedDescriptionLength": 146
+    },
+    {
+      "slug": "sleep-chronotype-quiz",
+      "currentTitle": "Sleep Chronotype Quiz",
+      "proposedTitle": "Sleep Chronotype Quiz — Lion, Bear, Wolf, Dolphin",
+      "proposedTitleLength": 49,
+      "currentDescription": "Are you a Lion, Bear, Wolf, or Dolphin? Find your type and your ideal daily schedule.",
+      "proposedDescription": "Free sleep chronotype quiz: are you a Lion, Bear, Wolf, or Dolphin? Get your type and an ideal daily schedule for energy, focus, and better sleep.",
+      "proposedDescriptionLength": 146
+    },
+    {
+      "slug": "sleep-debt-calculator",
+      "currentTitle": "Sleep Debt Calculator",
+      "proposedTitle": "Sleep Debt Calculator – Weekly Sleep Deficit",
+      "proposedTitleLength": 44,
+      "currentDescription": "Add up the sleep you owe over a week and how to repay it.",
+      "proposedDescription": "Add up your sleep debt over a week by comparing target hours to actual sleep, and get practical tips to recover. Free sleep debt calculator.",
+      "proposedDescriptionLength": 140
+    },
+    {
+      "slug": "sleep-quality-check",
+      "currentTitle": "Sleep Quality Self-Check",
+      "proposedTitle": "Sleep Quality Self-Check (Free)",
+      "proposedTitleLength": 31,
+      "currentDescription": "A short check-in on how restful your sleep has been, with tips.",
+      "proposedDescription": "A short, private self-check on how restful your sleep has been, with a quality score and practical tips. Not a diagnosis — for reflection only.",
+      "proposedDescriptionLength": 143
+    },
+    {
+      "slug": "smoking-cost-calculator",
+      "currentTitle": "Smoking Cost Calculator",
+      "proposedTitle": "Smoking Cost Calculator – Cost of Smoking",
+      "proposedTitleLength": 41,
+      "currentDescription": "See what smoking costs you over time — and the benefits of quitting.",
+      "proposedDescription": "See how much smoking costs you per week, year and over time — plus the health benefits of quitting and free quitline help. Educational, no signup.",
+      "proposedDescriptionLength": 146
+    },
+    {
+      "slug": "steps-to-calories-calculator",
+      "currentTitle": "Steps to Calories Calculator",
+      "proposedTitle": "Steps to Calories & Distance Calculator",
+      "proposedTitleLength": 39,
+      "currentDescription": "Turn your step count into distance walked and calories burned.",
+      "proposedDescription": "Convert steps to approximate walking distance, gross energy and above-rest energy from height and weight. Kilometers or miles; no measured calorie claims.",
+      "proposedDescriptionLength": 154
+    },
+    {
+      "slug": "strength-program-builder",
+      "currentTitle": "Strength Program Builder",
+      "proposedTitle": "Free 4-Week Strength Program Builder",
+      "proposedTitleLength": 36,
+      "currentDescription": "Turn your 1RM into a free 4-week progressive-overload plan with exact working weights.",
+      "proposedDescription": "A free workout plan generator: turn your 1RM into a 4-week progressive-overload program with exact working weights, sets, reps, warm-ups and a deload.",
+      "proposedDescriptionLength": 150
+    },
+    {
+      "slug": "stress-level-check",
+      "currentTitle": "Stress Level Self-Check",
+      "proposedTitle": "Stress Level Self-Check",
+      "proposedTitleLength": 23,
+      "currentDescription": "Reflect on your stress with a few questions and coping ideas.",
+      "proposedDescription": "A short, private self-check on how stress is affecting you right now, with a low/moderate/high reflection and coping ideas. Not a diagnosis.",
+      "proposedDescriptionLength": 140,
+      "note": "authored value also outside 30-60 / 120-160; review wording"
+    },
+    {
+      "slug": "target-heart-rate-calculator",
+      "currentTitle": "Target Heart Rate Calculator",
+      "proposedTitle": "Target Heart Rate Calculator – 5 Zones",
+      "proposedTitleLength": 38,
+      "currentDescription": "Find your five heart-rate training zones for fat burn and cardio.",
+      "proposedDescription": "Find your 5 heart-rate training zones with the Karvonen method, using your age and resting heart rate. Free target heart rate calculator, no signup.",
+      "proposedDescriptionLength": 148
+    },
+    {
+      "slug": "vo2-max-calculator",
+      "currentTitle": "VO₂ Max Calculator",
+      "proposedTitle": "VO₂ Max Calculator (Heart Rate Method)",
+      "proposedTitleLength": 38,
+      "currentDescription": "Estimate your cardio fitness from your resting and max heart rate.",
+      "proposedDescription": "Get a rough VO₂ max estimate from your age and resting heart rate using the Uth–Sørensen heart-rate ratio. An illustration, not a lab test or fitness grade.",
+      "proposedDescriptionLength": 156
+    },
+    {
+      "slug": "waist-health-risk-calculator",
+      "currentTitle": "Waist-Based Health Risk",
+      "proposedTitle": "BMI and Waist-to-Height Ratio Calculator",
+      "proposedTitleLength": 40,
+      "currentDescription": "Combine your BMI and waist-to-height ratio into a risk-level explainer.",
+      "proposedDescription": "Calculate BMI and waist-to-height ratio side by side. Learn what each measure means and its limits, without an unvalidated combined risk score.",
+      "proposedDescriptionLength": 143
+    },
+    {
+      "slug": "waist-to-height-ratio-calculator",
+      "currentDescription": "A quick check of central fat risk — your waist should be under half your height.",
+      "proposedDescription": "Check your waist-to-height ratio — a fast indicator of central fat risk. Keep your waist under half your height. Free, metric or imperial.",
+      "proposedDescriptionLength": 138
+    },
+    {
+      "slug": "waist-to-hip-ratio-calculator",
+      "currentTitle": "Waist-to-Hip Ratio Calculator",
+      "proposedTitle": "Waist-to-Hip Ratio Calculator (WHO)",
+      "proposedTitleLength": 35,
+      "currentDescription": "Measure body-shape health risk with your waist and hip measurements.",
+      "proposedDescription": "Calculate your waist-to-hip ratio and see your WHO health-risk band. Free WHR calculator with metric and imperial units — no signup.",
+      "proposedDescriptionLength": 132
+    },
+    {
+      "slug": "walk-it-off-calculator",
+      "currentTitle": "Walk It Off Calculator",
+      "proposedTitle": "Walk It Off Calculator — Food to Exercise Time",
+      "proposedTitleLength": 46,
+      "currentDescription": "Enter a food or calories to see the minutes of walking, running, or cycling to burn it.",
+      "proposedDescription": "Explore illustrative walking, running, and cycling time using estimated extra activity energy above rest. Food is not something you must earn or burn off.",
+      "proposedDescriptionLength": 154
+    },
+    {
+      "slug": "water-intake-calculator",
+      "currentTitle": "Water Intake Calculator",
+      "proposedTitle": "Water Intake Calculator (Liters & oz)",
+      "proposedTitleLength": 37,
+      "currentDescription": "Find how much water to drink each day, in liters and fluid ounces.",
+      "proposedDescription": "Estimate your total daily fluid from body weight and activity, and the part from drinks, in liters and fluid ounces. A rule of thumb, not a target or limit.",
+      "proposedDescriptionLength": 156
+    },
+    {
+      "slug": "weight-loss-percentage-calculator",
+      "currentDescription": "See what percentage of your starting weight you’ve lost so far.",
+      "proposedDescription": "Work out what percentage of your starting weight you have lost. Free weight loss percentage calculator in metric or imperial — track your progress.",
+      "proposedDescriptionLength": 147
+    },
+    {
+      "slug": "weight-loss-timeline-calculator",
+      "currentDescription": "See a realistic goal date and a weight-over-time chart at a safe, sustainable pace.",
+      "proposedDescription": "How long to lose the weight? Get a realistic goal date and a weight-over-time chart at a safe, sustainable pace — no crash diets. Free.",
+      "proposedDescriptionLength": 135
+    }
+  ]
+}

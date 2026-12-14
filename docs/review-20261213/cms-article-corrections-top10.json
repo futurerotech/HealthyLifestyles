@@ -1,0 +1,60 @@
+{
+  "status": "PREPARED, NOT APPLIED. Drafts for owner approval; any CMS write is approved separately. Editor verifies each URL and quote before publishing.",
+  "evidence": "Live-equivalent production build of main (2026-12-13) and read-only restore of today's Neon prod dump.",
+  "items": [
+    {
+      "article": "how-much-protein-do-i-need",
+      "issue": "Article says fat loss 1.6-2.4 g/kg; the embedded calculator's highest preset is 2.2 g/kg.",
+      "type": "insert after the list item",
+      "anchor": "Losing fat while preserving muscle: 1.6–2.4 g/kg — protein needs go up, not down, in a deficit.",
+      "insert": "The calculator's presets stop at 2.2 g/kg; intakes toward 2.4 g/kg are used in research on lean, resistance-trained people in a deficit, so treat the top of the range as an upper bound rather than a default.",
+      "alternative": "Code option instead (owner choice): add a 2.4 g/kg preset to the Protein Intake Calculator. Not done, because it changes calculator output."
+    },
+    {
+      "article": "how-much-protein-do-i-need",
+      "issue": "Thin (540 words); no worked example.",
+      "type": "new section draft (H2 'Worked example')",
+      "draft": "A 72 kg person who lifts three times a week and wants to keep muscle while losing fat could use 1.6 g/kg: 72 × 1.6 = 115 g a day, about 29 g across four meals. At 2.2 g/kg the same person would aim for about 158 g. Both are within the ranges above; most people pick a number they can eat consistently.",
+      "check": "Numbers match the calculator default output (72 kg, 1.6 g/kg → 115 g/day, 29 g per meal)."
+    },
+    {
+      "article": "intermittent-fasting-for-beginners",
+      "issue": "Safety gap: no caution for eating-disorder history or glucose-lowering medication.",
+      "type": "new callout (warning) after 'Which fasting schedule should a beginner pick?'",
+      "draft": "Fasting is not for everyone. Skip it, or talk to a clinician first, if you are pregnant or breastfeeding, have a history of an eating disorder, or take medicine that lowers blood sugar (such as insulin), because long gaps between meals can cause low blood sugar.",
+      "sources_to_cite": ["NIDDK or NIH page on intermittent fasting safety (editor to select and verify)", "Harvard T.H. Chan 'Diet Review: Intermittent Fasting' (already listed)"]
+    },
+    {
+      "article": "intermittent-fasting-for-beginners",
+      "issue": "'Reviews comparing IF with steady calorie cutting find similar weight loss when calories match.' has no inline citation.",
+      "type": "add inline link on that sentence",
+      "draft": "Link 'Reviews' to the already listed de Cabo & Mattson NEJM 2019 review (PubMed) or to a systematic review the editor verifies."
+    },
+    {
+      "article": "how-to-build-a-meal-plan",
+      "issue": "No inline citations; sources only at the end; Dietary Guidelines edition may be outdated.",
+      "type": "add inline links + verify edition",
+      "draft": "Link the daily-target and plate-structure statements to dietaryguidelines.gov and myplate.gov; link the protein-per-meal statement to the ISSN position stand (already listed). Replace '2020–2025' with the current edition if one has been published.",
+      "check": "Editor confirms the current Dietary Guidelines edition on dietaryguidelines.gov before changing the year."
+    },
+    {
+      "article": "how-much-water-should-you-drink-a-day",
+      "issue": "No worked example; the calculator's 35 ml/kg baseline is never shown.",
+      "type": "new paragraph draft under the calculator embed",
+      "draft": "How the calculator gets its number: it starts at 35 ml per kg of body weight, so a 70 kg adult begins at about 2.5 L of drinks a day, then adds water for activity and heat. That sits within the National Academies' total-water reference of 2.7–3.7 L, about a fifth of which comes from food.",
+      "check": "Editor confirms 70 × 35 ml = 2.45 L and that the calculator's 'Baseline (35 ml/kg)' row shows it."
+    },
+    {
+      "article": "how-to-calculate-your-macros",
+      "issue": "Only 2 inline citations for many numeric claims.",
+      "type": "add inline links",
+      "draft": "Cite the Acceptable Macronutrient Distribution Ranges (National Academies DRI report) where the carb/fat/protein percentage ranges are stated, and the ISSN position stand where protein per kg is stated."
+    },
+    {
+      "article": "how-many-calories-burn-walking-10000-steps",
+      "issue": "Few inline citations for MET and stride-length claims.",
+      "type": "add inline links",
+      "draft": "Link the MET values to the Compendium of Physical Activities (pacompendium.com, already used elsewhere on the site) and the step guidance to the CDC physical activity page."
+    }
+  ]
+}

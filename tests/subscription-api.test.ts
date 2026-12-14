@@ -203,3 +203,31 @@ test('subscribe rejects cross-site, null and missing Origins before any CMS call
   }
   assert.equal(calls.length, 0);
 });
+
+const confirm = (await import('../src/pages/api/confirm.ts')).POST;
+
+test('confirm proxy (double opt-in): first-party origin, token shape check, generic answers, no email anywhere', async () => {
+  env.CMS_URL = 'https://cms.example.test';
+  const token = 'v1.' + 'a'.repeat(60) + '.' + 'b'.repeat(43);
+  const cross = await confirm({ request: new Request('https://www.healthylifesstyles.com/api/confirm', { method: 'POST', headers: { Origin: 'https://attacker.example' }, body: JSON.stringify({ token }) }) } as any);
+  assert.equal(cross.status, 403);
+  const before = calls.length;
+  for (const bad of [{}, { token: 1 }, { token: 'v1.x.y' }, { token: 'a@b.com' }]) assert.equal((await confirm(request(bad))).status, 400);
+  assert.equal(calls.length, before, 'malformed tokens never reach the CMS');
+  respond = async () => Response.json({ ok: true, message: 'cms text' });
+  const ok = await confirm(request({ token }));
+  assert.equal(ok.status, 200);
+  assert.equal(calls.at(-1)!.url, 'https://cms.example.test/api/subscriber-confirm');
+  assert.deepEqual(JSON.parse(String(calls.at(-1)!.init.body)), { token });
+  assert.equal(new Headers(calls.at(-1)!.init.headers).get('x-internal-key'), null, 'the token is the only credential');
+  assert.equal(ok.headers.get('cache-control'), 'no-store');
+  assert.doesNotMatch(await ok.text(), /cms text/, 'upstream text is never echoed');
+  respond = async () => Response.json({ ok: false }, { status: 400 });
+  assert.equal((await confirm(request({ token }))).status, 400);
+  respond = async () => new Response('not found', { status: 404 });
+  assert.equal((await confirm(request({ token }))).status, 503, 'CMS without the endpoint is unavailable, never success');
+  respond = async () => { throw new Error('down'); };
+  assert.equal((await confirm(request({ token }))).status, 503);
+  env.CMS_URL = '';
+  assert.equal((await confirm(request({ token }))).status, 503);
+});

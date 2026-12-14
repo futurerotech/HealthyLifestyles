@@ -19,6 +19,7 @@ import { authorLd } from '../../lib/author-identity.mjs';
 import { getTranslatedLocales } from '../../lib/cms';
 import { hreflangSet, NON_DEFAULT_LOCALES } from '../../lib/i18n';
 import { speakableSelectors, buildFaqPage } from '../../lib/article-schema';
+import { schemaText } from '../../lib/text';
 import type { Article, ArticleBlock } from '../../data/articles';
 
 export async function getStaticPaths() {
@@ -119,7 +120,7 @@ function buildHowTo(a: Article, pageUrl: string, ogImage: string): Record<string
       '@type': 'HowToStep',
       position: i + 1,
       name: s.name,
-      text: s.text,
+      text: schemaText(s.text),
     })),
   };
 }
