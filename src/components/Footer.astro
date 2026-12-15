@@ -38,7 +38,7 @@ const year = 2026;
                   class="social-btn social-btn--on-dark"
                   href={s.href}
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel={s.network === 'pinterest' ? 'noopener noreferrer me' : 'noopener noreferrer'}
                   style={`--brand:${net.color}`}
                   aria-label={`Follow us on ${net.label}`}
                   title={net.label}
