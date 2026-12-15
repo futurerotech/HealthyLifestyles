@@ -115,6 +115,6 @@ export type SocialNetwork = keyof typeof SOCIAL_NETWORKS;
 // (the x.com/healthylifestyles handle 404s and was removed by the site audit).
 export const SOCIAL_FOLLOW: { network: SocialNetwork; href: string }[] = [
   { network: 'facebook', href: 'https://www.facebook.com/healthylifestyles' },
-  { network: 'pinterest', href: 'https://www.pinterest.com/healthylifestyles' },
+  { network: 'pinterest', href: 'https://www.pinterest.com/healthylifesstyles_com/' },
   { network: 'linkedin', href: 'https://www.linkedin.com/company/healthylifestyles' },
 ];
