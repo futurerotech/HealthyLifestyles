@@ -1,0 +1,30 @@
+{
+ "generatedAt": "2026-12-17",
+ "status": "DRAFT — NOT APPLIED. Owner approval required.",
+ "source": "public GET /api/articles depth=0 draft=false",
+ "applyRule": "Apply only if live updatedAt AND guard hash equal expected; change only this one string; save as draft version first, then publish on owner go.",
+ "corrections": [
+  {
+   "key": "PIN77-STEPS-MI",
+   "collection": "articles",
+   "id": 45,
+   "slug": "how-many-calories-burn-walking-10000-steps",
+   "expectedUpdatedAt": "2026-10-15T02:42:21.384Z",
+   "path": "layout[24] (peopleAlsoAsk, block id 6ad03c8890843d8df650b75c) .items[1] (id 6ad03c8890843d8df650b758) .answer",
+   "question": "How far is 10,000 steps in miles?",
+   "before": {
+    "answer": "Distance depends on step length. Using the tool's male stride factor at a height of 170 cm gives roughly 7.06 km, or 4.39 miles, for 10,000 steps. Someone taller or shorter may cover a different distance. The estimate also assumes a typical gait; measuring steps over a known route can improve the distance estimate for your own walking pattern."
+   },
+   "patch": {
+    "answer": "Distance depends on step length. Using the tool's male stride factor at a height of 170 cm gives roughly 7.06 km, or 4.38 miles, for 10,000 steps. Someone taller or shorter may cover a different distance. The estimate also assumes a typical gait; measuring steps over a known route can improve the distance estimate for your own walking pattern."
+   },
+   "guard": {
+    "field": "layout[24].items[1].answer",
+    "sha256": "62e777d7329495b74d2953eef78da0ee76c14e9a8afdc2842accda3c94a486f0",
+    "occurrencesOf_4_39_inArticle": 1
+   },
+   "expectedAfterSha256": "e7ca984e903b326ab830cc0dc71cb5bd9081de4222af4b78ff9ae4437d9acd88",
+   "note": "170 cm x 0.415 male stride = 70.55 cm; x 10,000 = 7.055 km = 4.384 mi -> 4.38. The article converted the rounded 7.06 km (-> 4.39). 7.06 km stays as is. Pins keep 4.38 mi (owner decision PR #77)."
+  }
+ ]
+}

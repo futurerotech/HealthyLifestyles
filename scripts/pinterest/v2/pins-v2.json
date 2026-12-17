@@ -1,0 +1,349 @@
+{
+  "campaign": "pins_2027q1",
+  "note": "Formats: photo (A, 1000x1500), sheet (B, 1000x1500), video (C, 1080x1920 MP4). Every number typed here must appear in that item's evidence; every evidence quote must appear verbatim in the live article. US-unit values are computed in code from the metric values and are not typed here.",
+  "articles": [
+    {
+      "slug": "how-much-water-should-you-drink-a-day",
+      "board": "Healthy Eating",
+      "tool": "Free water calculator",
+      "photo": {
+        "readyMade": "ready-water.png",
+        "headline": "How much water do you need a day?",
+        "imageText": [
+          "HOW MUCH WATER DO YOU NEED A DAY?",
+          "2.7 L / 3.7 L",
+          "total water for women / men, food included",
+          "Free water calculator"
+        ],
+        "headlineBand": [
+          264,
+          337
+        ],
+        "title": "How Much Water Do You Need a Day? 2.7 L for Women, 3.7 L for Men",
+        "description": "How much water a day: about 2.7 L of total water for women and 3.7 L for men, food included, and roughly 20% comes from food. Needs rise with heat and exercise. Educational, not medical advice.",
+        "alt": "Glass of water with lemon in a kitchen. Text: How much water do you need a day? 2.7 L / 3.7 L total water for women / men, food included. Free water calculator.",
+        "evidence": [
+          "Most healthy adults need roughly 2.7 liters (women) to 3.7 liters (men) of total water daily — and about a fifth of that arrives in your food.",
+          "which supplies roughly 20%",
+          "Needs rise with heat, exercise, pregnancy, and body size."
+        ]
+      },
+      "sheet": {
+        "title": "Daily total water (food + drinks)",
+        "rows": [
+          {
+            "label": "Adult women",
+            "value": 2.7,
+            "unit": "L"
+          },
+          {
+            "label": "Adult men",
+            "value": 3.7,
+            "unit": "L"
+          },
+          {
+            "label": "Pregnant",
+            "value": 3,
+            "unit": "L"
+          },
+          {
+            "label": "Breastfeeding",
+            "value": 3.8,
+            "unit": "L"
+          }
+        ],
+        "note": "Too much can be harmful: drink to thirst and need.",
+        "source": "National Academies (NASEM)",
+        "description": "Daily water intake cheat sheet: about 2.7 L for women, 3.7 L for men, 3.0 L in pregnancy and 3.8 L when breastfeeding, counting food and drinks. Drink to thirst and need. Educational, not medical advice.",
+        "alt": "Cheat sheet of daily total water in liters and ounces: women 2.7, men 3.7, pregnancy 3.0, breastfeeding 3.8 liters.",
+        "evidence": [
+          "Adult women ~2.7 L (91 oz)",
+          "Adult men ~3.7 L (125 oz)",
+          "Pregnant ~3.0 L (101 oz)",
+          "Breastfeeding ~3.8 L (128 oz)",
+          "drink to thirst and need rather than forcing a fixed number of liters",
+          "Drinking far more than your kidneys can excrete dilutes blood sodium and causes hyponatremia"
+        ]
+      },
+      "video": {
+        "headline": "Total water a day for men",
+        "hero": 3.7,
+        "decimals": 1,
+        "heroUnit": "L",
+        "sub": "About 2.7 L for women, food included",
+        "title": "How Much Water Do You Need a Day? 3.7 L vs 2.7 L",
+        "description": "How much water a day: about 3.7 L of total water for men and 2.7 L for women, and roughly 20% of it comes from food. Needs rise with heat, exercise, pregnancy and body size. Educational, not medical advice.",
+        "alt": "Short video: total water a day is about 3.7 liters for men and 2.7 liters for women, food included.",
+        "evidence": [
+          "an Adequate Intake of about 3.7 liters (125 oz) of total water a day for men and 2.7 liters (91 oz) for women",
+          "which supplies roughly 20%",
+          "Needs rise with heat, exercise, pregnancy, and body size."
+        ]
+      }
+    },
+    {
+      "slug": "how-much-protein-do-i-need",
+      "board": "Healthy Eating",
+      "tool": "Free protein calculator",
+      "photo": {
+        "readyMade": "ready-protein.png",
+        "headline": "How much protein do you need a day?",
+        "imageText": [
+          "HOW MUCH PROTEIN DO YOU NEED A DAY?",
+          "Find your range",
+          "based on your weight and activity",
+          "Free protein calculator"
+        ],
+        "headlineBand": [
+          240,
+          313
+        ],
+        "title": "How Much Protein Do You Need a Day? Find Your Range",
+        "description": "How much protein a day: RDA 0.8 g/kg for sedentary adults, 1.0–1.2 for older adults, 1.4–2.0 when active, 1.6–2.4 for trained people losing fat; the top is an upper bound. Educational, not medical advice.",
+        "alt": "Plate of grilled chicken, eggs, yogurt and beans. Text: How much protein do you need a day? Find your range based on your weight and activity. Free protein calculator.",
+        "evidence": [
+          "The official RDA for protein is 0.8 grams per kilogram of body weight per day",
+          "that is the amount set to prevent deficiency in a sedentary adult",
+          "Older adults: 1.0–1.2 g/kg",
+          "Active / building muscle: 1.4–2.0 g/kg",
+          "Losing fat while preserving muscle: 1.6–2.4 g/kg",
+          "treat the top of the range as an upper bound rather than a default."
+        ]
+      },
+      "sheet": {
+        "title": "Daily protein by goal",
+        "rows": [
+          {
+            "label": "Sedentary adults (RDA)",
+            "value": 0.8,
+            "unit": "g/kg"
+          },
+          {
+            "label": "Older adults",
+            "lo": 1,
+            "hi": 1.2,
+            "unit": "g/kg"
+          },
+          {
+            "label": "Active / building muscle",
+            "lo": 1.4,
+            "hi": 2,
+            "unit": "g/kg"
+          },
+          {
+            "label": "Trained, losing fat",
+            "lo": 1.6,
+            "hi": 2.4,
+            "unit": "g/kg"
+          }
+        ],
+        "note": "Top of the range is an upper bound, not a default.",
+        "source": "RDA; ISSN (see article)",
+        "description": "Protein per day by goal: RDA 0.8 g/kg for sedentary adults, 1.0–1.2 for older adults, 1.4–2.0 when active, 1.6–2.4 for trained people losing fat. The top is an upper bound. Educational, not medical advice.",
+        "alt": "Cheat sheet of daily protein in grams per kg and per pound: RDA 0.8, older adults 1.0 to 1.2, active 1.4 to 2.0, trained and losing fat 1.6 to 2.4; top of range is an upper bound.",
+        "evidence": [
+          "The official RDA for protein is 0.8 grams per kilogram of body weight per day",
+          "that is the amount set to prevent deficiency in a sedentary adult",
+          "Older adults: 1.0–1.2 g/kg",
+          "Active / building muscle: 1.4–2.0 g/kg",
+          "Losing fat while preserving muscle: 1.6–2.4 g/kg",
+          "intakes toward 2.4 g/kg are used in research on lean, resistance-trained people in a deficit, so treat the top of the range as an upper bound rather than a default."
+        ]
+      },
+      "video": {
+        "headline": "Protein RDA for sedentary adults",
+        "hero": 0.8,
+        "decimals": 1,
+        "heroUnit": "g/kg a day",
+        "lines": [
+          "Top of the range is an upper bound, not a default."
+        ],
+        "title": "Protein per Day: From the 0.8 g/kg RDA to 2.4 g/kg",
+        "description": "Protein per day by goal: the RDA is 0.8 g/kg for sedentary adults; older adults 1.0–1.2, active people 1.4–2.0, trained people losing fat 1.6–2.4 g/kg (an upper bound). Educational, not medical advice.",
+        "alt": "Short video: protein RDA 0.8 g per kg, then older adults 1.0 to 1.2, active 1.4 to 2.0, trained and losing fat 1.6 to 2.4, top of range is an upper bound.",
+        "evidence": [
+          "The official RDA for protein is 0.8 grams per kilogram of body weight per day",
+          "that is the amount set to prevent deficiency in a sedentary adult",
+          "Older adults: 1.0–1.2 g/kg",
+          "Active / building muscle: 1.4–2.0 g/kg",
+          "Losing fat while preserving muscle: 1.6–2.4 g/kg",
+          "treat the top of the range as an upper bound rather than a default."
+        ],
+        "bars": [
+          {
+            "label": "Sedentary (RDA)",
+            "lo": 0.8,
+            "hi": 0.8
+          },
+          {
+            "label": "Older adults",
+            "lo": 1.0,
+            "hi": 1.2
+          },
+          {
+            "label": "Active",
+            "lo": 1.4,
+            "hi": 2.0
+          },
+          {
+            "label": "Trained, losing fat",
+            "lo": 1.6,
+            "hi": 2.4
+          }
+        ],
+        "barUnit": "g/kg",
+        "barMax": 2.5
+      }
+    },
+    {
+      "slug": "what-time-should-you-go-to-bed-sleep-cycles-explained",
+      "board": "Sleep Tips",
+      "tool": "Free sleep calculator",
+      "photo": {
+        "readyMade": "ready-sleep.png",
+        "headline": "How much sleep do you need?",
+        "imageText": [
+          "HOW MUCH SLEEP DO YOU NEED?",
+          "7+ hours",
+          "a night for adults 18-60",
+          "Free sleep calculator"
+        ],
+        "headlineBand": [
+          282,
+          361
+        ],
+        "title": "How Much Sleep Do You Need? 7+ Hours a Night for Adults 18–60",
+        "description": "How much sleep you need: the CDC says adults 18–60 should generally get at least seven hours a night; teens 13–17 typically need eight to ten. Regular timing matters too. Educational, not medical advice.",
+        "alt": "Calm bedroom with a lit bedside lamp. Text: How much sleep do you need? 7+ hours a night for adults 18-60. Free sleep calculator.",
+        "evidence": [
+          "adults ages 18–60 should generally get at least seven hours",
+          "Teenagers ages 13–17 typically need eight to ten hours."
+        ]
+      },
+      "sheet": {
+        "title": "Sleep by age (CDC)",
+        "rows": [
+          {
+            "label": "Teens 13–17",
+            "lo": 8,
+            "hi": 10,
+            "unit": "h"
+          },
+          {
+            "label": "Adults 18–60",
+            "min": 7,
+            "unit": "h"
+          },
+          {
+            "label": "Adults 61–64",
+            "lo": 7,
+            "hi": 9,
+            "unit": "h"
+          },
+          {
+            "label": "Adults 65+",
+            "lo": 7,
+            "hi": 8,
+            "unit": "h"
+          }
+        ],
+        "note": "Often sleepy despite enough time in bed? Check with a clinician.",
+        "source": "CDC",
+        "description": "Sleep needs by age (CDC): teens 13–17 typically need eight to ten hours, adults 18–60 at least seven, 61–64 about seven to nine, 65 and older about seven to eight. Educational, not medical advice.",
+        "alt": "Cheat sheet of sleep hours by age: teens 8 to 10, adults 18 to 60 at least 7, ages 61 to 64 7 to 9, 65 and older 7 to 8.",
+        "evidence": [
+          "adults ages 18–60 should generally get at least seven hours, adults 61–64 about seven to nine hours, and adults 65 and older about seven to eight hours per day. Teenagers ages 13–17 typically need eight to ten hours.",
+          "If you are regularly sleepy despite enough time in bed, it may be useful to consider both sleep continuity and medical factors."
+        ]
+      },
+      "video": {
+        "headline": "Sleep for adults 18–60",
+        "hero": 7,
+        "decimals": 0,
+        "heroUnit": "hours or more",
+        "lines": [
+          "Teens 13–17: 8–10 hours",
+          "Adults 61–64: 7–9 hours",
+          "Adults 65+: 7–8 hours"
+        ],
+        "title": "How Much Sleep Do You Need by Age? CDC Guide",
+        "description": "Sleep by age: adults 18–60 should generally get at least seven hours, teens 13–17 eight to ten, adults 61–64 seven to nine, and 65 and older seven to eight (CDC). Educational, not medical advice.",
+        "alt": "Short video: adults 18 to 60 need at least seven hours of sleep; teens 8 to 10; ages 61 to 64 7 to 9; 65 and older 7 to 8.",
+        "evidence": [
+          "adults ages 18–60 should generally get at least seven hours, adults 61–64 about seven to nine hours, and adults 65 and older about seven to eight hours per day. Teenagers ages 13–17 typically need eight to ten hours."
+        ],
+        "heroSuffix": "+"
+      }
+    },
+    {
+      "slug": "how-many-calories-burn-walking-10000-steps",
+      "board": "Fitness Basics",
+      "tool": "Free steps calculator",
+      "photo": {
+        "readyMade": "ready-steps.png",
+        "headline": "10,000 steps: how many calories?",
+        "imageText": [
+          "10,000 STEPS: HOW MANY CALORIES?",
+          "≈370 kcal",
+          "for a 72 kg (159 lb) walker",
+          "Free steps calculator"
+        ],
+        "headlineBand": [
+          312,
+          385
+        ],
+        "title": "10,000 Steps: How Many Calories? About 370 kcal",
+        "description": "10,000 steps calories: about 370 kcal for an example 72 kg (159 lb), 170 cm walker at a moderate pace. Weight, height, pace and terrain change the estimate. Educational, not medical advice.",
+        "alt": "Walker in white sneakers on a park path. Text: 10,000 steps: how many calories? About 370 kcal for a 72 kg (159 lb) walker. Free steps calculator.",
+        "evidence": [
+          "For an example adult weighing 159 lb (72 kg)",
+          "Using the calculator's illustrative 72-kg, 170-cm walker at a moderate pace",
+          "10,000 steps to approximately 370 kcal",
+          "Your weight, height, walking distance, pace, and terrain all influence the estimate"
+        ]
+      },
+      "sheet": {
+        "title": "Steps to calories (72 kg, 170 cm walker)",
+        "steps": [
+          5000,
+          8000,
+          10000
+        ],
+        "kcal": [
+          185,
+          296,
+          370
+        ],
+        "heightCm": 170,
+        "strideFactor": 0.415,
+        "note": "Estimates from a model, not measurements.",
+        "source": "HealthyLifeStyles calculator model",
+        "description": "Steps to calories for a 72 kg, 170 cm walker: about 185 kcal for 5,000 steps, 296 for 8,000 and 370 for 10,000, with distances. Model estimates, not measurements. Educational, not medical advice.",
+        "alt": "Cheat sheet: 5,000 steps about 185 kcal, 8,000 steps 296 kcal, 10,000 steps 370 kcal, with distance in kilometers and miles.",
+        "evidence": [
+          "Using the calculator's illustrative 72-kg, 170-cm walker at a moderate pace, 5,000 steps correspond to approximately 185 kcal, 8,000 steps to approximately 296 kcal, and 10,000 steps to approximately 370 kcal. The calorie figures are rounded model outputs, not directly measured exercise expenditure.",
+          "The tool estimates step length using height multiplied by 0.415 for men"
+        ]
+      },
+      "video": {
+        "headline": "Calories in 10,000 steps",
+        "hero": 370,
+        "decimals": 0,
+        "heroUnit": "kcal (approx.)",
+        "lines": [
+          "For a 72 kg, 170 cm walker",
+          "5,000 steps: about 185 kcal",
+          "8,000 steps: about 296 kcal"
+        ],
+        "title": "How Many Calories Do 10,000 Steps Burn? About 370",
+        "description": "Calories in 10,000 steps: about 370 kcal for a 72 kg, 170 cm walker at a moderate pace (185 for 5,000 steps; 296 for 8,000). Weight, height and pace change it. Educational, not medical advice.",
+        "alt": "Short video: 10,000 steps is about 370 kcal for a 72 kg, 170 cm walker; 5,000 steps 185 kcal; 8,000 steps 296 kcal.",
+        "evidence": [
+          "Using the calculator's illustrative 72-kg, 170-cm walker at a moderate pace, 5,000 steps correspond to approximately 185 kcal, 8,000 steps to approximately 296 kcal, and 10,000 steps to approximately 370 kcal.",
+          "Your weight, height, walking distance, pace, and terrain all influence the estimate",
+          "Your weight, height, walking distance, pace, and terrain all influence the estimate"
+        ]
+      }
+    }
+  ]
+}
