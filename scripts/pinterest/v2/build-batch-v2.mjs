@@ -119,6 +119,12 @@ async function ensureBackground(name, hueShift) {
 // (A) Photo-hook: full-bleed background, dark overlay, one headline, one hero number, CTA bar.
 const PHOTO = { W: 1000, H: 1500, headlineSize: 96, headlineChars: 16 };
 async function photoPin(p, tool) {
+  if (p.readyMade) {
+    const file = path(new URL(p.readyMade, BACKGROUNDS));
+    const m = await sharp(file).metadata();
+    if (m.width !== PHOTO.W || m.height !== PHOTO.H) throw new Error(`${p.readyMade} must be ${PHOTO.W}x${PHOTO.H}, got ${m.width}x${m.height}`);
+    return { png: await sharp(file).png().toBuffer(), headline: { band: p.headlineBand, light: true, W: PHOTO.W } };
+  }
   const bg = await sharp(path(await ensureBackground(p.background, p.bgColor || '#14532d'))).resize(PHOTO.W, PHOTO.H, { fit: 'cover' }).png().toBuffer();
   const lines = wrap(p.headline, PHOTO.headlineChars);
   const overlay = svg(PHOTO.W, PHOTO.H, `<defs><linearGradient id="o" x1="0" y1="0" x2="0" y2="1">
@@ -134,7 +140,7 @@ async function photoPin(p, tool) {
 }
 
 // (B) Cheat sheet: light background, max 4 rows, metric + US units, safety note.
-const SHEET = { W: 1000, H: 1500, titleSize: 80, titleChars: 20 };
+const SHEET = { W: 1000, H: 1500, titleSize: 88, titleChars: 18 };
 function sheetRows(s) {
   if (s.steps) {
     // Exact model: height × stride factor, no intermediate rounding. (The article's own 10,000-step
@@ -176,7 +182,7 @@ async function sheetPin(s) {
 }
 
 // (C) Short video: animated hero number, supporting lines, CTA card. 1080x1920, 24 fps, 10 s.
-const VIDEO = { W: 1080, H: 1920, fps: 24, seconds: 10, headlineSize: 104, headlineChars: 17 };
+const VIDEO = { W: 1080, H: 1920, fps: 24, seconds: 10, headlineSize: 120, headlineChars: 15 };
 function videoFrame(v, tool, t) {
   const head = wrap(v.headline, VIDEO.headlineChars);
   const ease = (x) => 1 - Math.pow(1 - Math.min(Math.max(x, 0), 1), 3);
@@ -227,13 +233,30 @@ async function videoPin(v, tool, outMp4, outThumb) {
   return { width: info.streams[0].width, height: info.streams[0].height, seconds: Number(info.format.duration), headline: { lines: wrap(v.headline, VIDEO.headlineChars), size: VIDEO.headlineSize, weight: 800, W: VIDEO.W } };
 }
 
-// Readability: render the headline's first line alone, scale to 236 px wide, measure ink height.
-async function headlinePxAt236({ lines, size, weight, W }) {
-  const h = Math.round(size * 1.6);
-  const one = svg(W, h, `<rect width="${W}" height="${h}" fill="#fff"/><text x="60" y="${Math.round(size * 1.15)}" font-family="${FONT}" font-size="${size}" font-weight="${weight}" fill="#000">${esc(lines[0])}</text>`);
-  const scaled = await sharp(Buffer.from(one)).resize({ width: 236 }).png().toBuffer();
-  const { info } = await sharp(scaled).trim({ threshold: 40 }).toBuffer({ resolveWithObject: true });
-  return info.height;
+// Readability: height in px of the first headline line's ink at 236 px width, by scanning
+// pixel rows of the 236px render (dark ink on white for generated headlines; light ink inside
+// the headline band for ready-made images).
+async function inkRowsAt236(input, top, bottom, light) {
+  const meta = await sharp(input).metadata();
+  const { data, info } = await sharp(input).resize({ width: 236 }).raw().toBuffer({ resolveWithObject: true });
+  const k = info.width / meta.width;
+  let first = -1, last = -1;
+  for (let y = Math.floor(top * k); y < Math.min(info.height, Math.ceil(bottom * k)); y++) {
+    let n = 0;
+    for (let x = 0; x < Math.floor(info.width * 0.9); x++) {
+      const i = (y * info.width + x) * info.channels;
+      const lum = 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
+      if (light ? lum > 200 : lum < 80) n++;
+    }
+    if (n >= 2) { if (first < 0) first = y; last = y; }
+  }
+  return first < 0 ? 0 : last - first + 1;
+}
+async function headlinePxAt236(h, png) {
+  if (h.band) return inkRowsAt236(png, h.band[0], h.band[1], true);
+  const hgt = Math.round(h.size * 1.6);
+  const one = Buffer.from(svg(h.W, hgt, `<rect width="${h.W}" height="${hgt}" fill="#fff"/><text x="60" y="${Math.round(h.size * 1.15)}" font-family="${FONT}" font-size="${h.size}" font-weight="${h.weight}" fill="#000">${esc(h.lines[0])}</text>`));
+  return inkRowsAt236(await sharp(one).png().toBuffer(), 0, hgt, false);
 }
 
 // ---------- build ----------
@@ -253,7 +276,7 @@ for (const a of spec.articles) {
       if (i < 0) errs.push(`evidence not in live article: "${q.slice(0, 70)}"`); else sections.push(sectionAt(live.text, i));
     }
     const evidence = norm(item.evidence.join(' '));
-    const typed = [item.headline, item.hero, item.heroUnit, item.sub, ...(item.lines || []), item.title, item.description, item.alt, item.note,
+    const typed = [...(item.imageText || []), item.headline, item.hero, item.heroUnit, item.sub, ...(item.lines || []), item.title, item.description, item.alt, item.note,
       ...(item.rows || []).flatMap((r) => [r.label, ...typedNumbers(r)]), ...(item.steps || []).map((n) => fmt(n, 0)), ...(item.kcal || []).map(String),
       item.heightCm, item.strideFactor].filter((x) => x !== undefined).join(' ');
     for (const n of new Set(numbersIn(typed))) if (!numberSupported(n, evidence)) errs.push(`number "${n}" not in evidence`);
@@ -277,9 +300,10 @@ for (const it of items) {
     res = await videoPin(it.item, it.tool, new URL(`${base}.mp4`, MEDIA), new URL(`${base}.thumb.png`, MEDIA));
     if (res.width !== 1080 || res.height !== 1920 || res.seconds > 12) throw new Error(`${base}: video ${res.width}x${res.height} ${res.seconds}s`);
   }
-  const px = await headlinePxAt236(res.headline);
-  read236.push({ base, px });
-  if (px < 18) problems.push({ id: it.id, errs: [`headline ${px}px tall at 236px width (< 18)`] });
+  const px = await headlinePxAt236(res.headline, res.png);
+  const readyMade = Boolean(it.item.readyMade);
+  read236.push({ base, px, readyMade });
+  if (px < 18 && !readyMade) problems.push({ id: it.id, errs: [`headline ${px}px tall at 236px width (< 18)`] });
   results.push({ ...it, base, media: it.kind === 'video' ? `${base}.mp4` : `${base}.png`, thumb: it.kind === 'video' ? `${base}.thumb.png` : '', seconds: res.seconds });
 }
 if (problems.some((p) => !skipped.find((s) => s.id === p.id))) {
@@ -326,7 +350,7 @@ writeFileSync(path(new URL('review.md', DOCS)), [
   '',
   '| # | Publish (UTC) | Format | Media | Board | Article | Claims | Source section(s) | Headline px @236 |',
   '|---|---|---|---|---|---|---|---|---|',
-  ...order.map((r, i) => `| ${i + 1} | ${r.publish.replace('T', ' ')} | ${r.kind}${r.kind === 'video' ? ` (${r.seconds.toFixed(1)} s)` : ''} | ${r.media} | ${r.board} | ${r.slug} | ${claims(r).replace(/\|/g, '/')} | ${r.sections.join('; ')} | ${read236.find((x) => x.base === r.base).px} |`),
+  ...order.map((r, i) => `| ${i + 1} | ${r.publish.replace('T', ' ')} | ${r.kind}${r.kind === 'video' ? ` (${r.seconds.toFixed(1)} s)` : ''} | ${r.media} | ${r.board} | ${r.slug} | ${claims(r).replace(/\|/g, '/')} | ${r.sections.join('; ')} | ${(() => { const m = read236.find((x) => x.base === r.base); return m.px < 18 ? `${m.px} ⚠ under 18 (owner-supplied, text not edited)` : m.px; })()} |`),
   '',
   '## Held (rendered, not scheduled)',
   '',
@@ -338,13 +362,14 @@ writeFileSync(path(new URL('review.md', DOCS)), [
   '',
   '## Placeholders',
   '',
-  ...[...new Set(results.filter((r) => r.kind === 'photo').map((r) => r.item.background))].map((b) => `- scripts/pinterest/backgrounds/${b}: **PLACEHOLDER** dark-green gradient; replace with a licensed photo before posting.`),
+  ...(results.some((r) => r.kind === 'photo' && !r.item.readyMade) ? [...new Set(results.filter((r) => r.kind === 'photo' && !r.item.readyMade).map((r) => r.item.background))].map((b) => `- scripts/pinterest/backgrounds/${b}: **PLACEHOLDER** dark-green gradient; replace with a licensed photo before posting.`) : ['- none in use: all photo-hook pins are the owner-supplied ready-made images (scripts/pinterest/backgrounds/ready-*.png, text not edited). PLACEHOLDER-*.png remain only as fallbacks.']),
   '',
   '## Notes',
   '',
   '- CSV columns as in v1 (Pinterest "Bulk upload Pins" help article). Video rows use Media URL = MP4 and Thumbnail = a 1080x1920 frame (the article requires a thumbnail for video and the image ratio to match the video).',
   '- All media URLs return 404 until an approved deploy; do not upload the CSV before then.',
   '- Alt text has no CSV column: see alt-text.csv.',
+  '- Readability is measured by scanning pixel rows of the 236 px render (first headline line). Owner-supplied pins are not edited; any under 18 px are flagged above, not altered.',
   '- Steps sheet distances are computed exactly (170 cm × 0.415 = 70.55 cm per step). They match the article (5.64 km / 3.51 mi for 8,000; 7.06 km for 10,000) except 10,000 steps = 4.38 mi, where the article says 4.39 mi because it converted its rounded 7.06 km. Article-side rounding inconsistency; no CMS change made.',
   '',
 ].join('\n'));

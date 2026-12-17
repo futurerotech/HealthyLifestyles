@@ -7,17 +7,25 @@
       "board": "Healthy Eating",
       "tool": "Free water calculator",
       "photo": {
-        "background": "PLACEHOLDER-water.png",
-        "headline": "Of your daily water comes from food",
-        "hero": "20%",
-        "heroUnit": "roughly",
-        "title": "About 20% of Your Daily Water Comes From Food",
-        "description": "Daily water intake starts with food: roughly 20% of total water comes from what you eat. Adults need about 2.7 L (women) to 3.7 L (men) of total water a day. Educational, not medical advice.",
-        "alt": "Photo-style pin: roughly 20% of your daily water comes from food.",
+        "readyMade": "ready-water.png",
+        "headline": "How much water do you need a day?",
+        "imageText": [
+          "HOW MUCH WATER DO YOU NEED A DAY?",
+          "2.7 L / 3.7 L",
+          "total water for women / men, food included",
+          "Free water calculator"
+        ],
+        "headlineBand": [
+          264,
+          337
+        ],
+        "title": "How Much Water Do You Need a Day? 2.7 L for Women, 3.7 L for Men",
+        "description": "How much water a day: about 2.7 L of total water for women and 3.7 L for men, food included, and roughly 20% comes from food. Needs rise with heat and exercise. Educational, not medical advice.",
+        "alt": "Glass of water with lemon in a kitchen. Text: How much water do you need a day? 2.7 L / 3.7 L total water for women / men, food included. Free water calculator.",
         "evidence": [
+          "Most healthy adults need roughly 2.7 liters (women) to 3.7 liters (men) of total water daily — and about a fifth of that arrives in your food.",
           "which supplies roughly 20%",
-          "about a fifth of that arrives in your food",
-          "Most healthy adults need roughly 2.7 liters (women) to 3.7 liters (men) of total water daily"
+          "Needs rise with heat, exercise, pregnancy, and body size."
         ]
       },
       "sheet": {
@@ -78,18 +86,28 @@
       "board": "Healthy Eating",
       "tool": "Free protein calculator",
       "photo": {
-        "status": "hold",
-        "reason": "Owner rule: protein pins must show all four ranges plus the upper-bound note; the photo-hook format allows only one headline and one number.",
-        "background": "PLACEHOLDER-protein.png",
-        "headline": "The protein RDA for sedentary adults",
-        "hero": "0.8",
-        "heroUnit": "g per kg a day",
-        "title": "The Protein RDA: 0.8 g per kg for Sedentary Adults",
-        "description": "Protein RDA: 0.8 g per kg of body weight a day is set to prevent deficiency in a sedentary adult. Active people, older adults and people losing fat use more. Educational, not medical advice.",
-        "alt": "Photo-style pin: the protein RDA is 0.8 grams per kilogram a day for sedentary adults.",
+        "readyMade": "ready-protein.png",
+        "headline": "How much protein do you need a day?",
+        "imageText": [
+          "HOW MUCH PROTEIN DO YOU NEED A DAY?",
+          "Find your range",
+          "based on your weight and activity",
+          "Free protein calculator"
+        ],
+        "headlineBand": [
+          240,
+          313
+        ],
+        "title": "How Much Protein Do You Need a Day? Find Your Range",
+        "description": "How much protein a day: RDA 0.8 g/kg for sedentary adults, 1.0–1.2 for older adults, 1.4–2.0 when active, 1.6–2.4 for trained people losing fat; the top is an upper bound. Educational, not medical advice.",
+        "alt": "Plate of grilled chicken, eggs, yogurt and beans. Text: How much protein do you need a day? Find your range based on your weight and activity. Free protein calculator.",
         "evidence": [
           "The official RDA for protein is 0.8 grams per kilogram of body weight per day",
-          "that is the amount set to prevent deficiency in a sedentary adult"
+          "that is the amount set to prevent deficiency in a sedentary adult",
+          "Older adults: 1.0–1.2 g/kg",
+          "Active / building muscle: 1.4–2.0 g/kg",
+          "Losing fat while preserving muscle: 1.6–2.4 g/kg",
+          "treat the top of the range as an upper bound rather than a default."
         ]
       },
       "sheet": {
@@ -161,13 +179,21 @@
       "board": "Sleep Tips",
       "tool": "Free sleep calculator",
       "photo": {
-        "background": "PLACEHOLDER-sleep.png",
-        "headline": "Hours of sleep adults 18–60 should get",
-        "hero": "7+",
-        "heroUnit": "hours a night",
-        "title": "Adults 18–60 Should Get at Least 7 Hours of Sleep",
-        "description": "How much sleep adults need: the CDC says adults 18–60 should generally get at least seven hours; teens 13–17 typically need eight to ten. Regular sleep matters too. Educational, not medical advice.",
-        "alt": "Photo-style pin: adults 18 to 60 should get at least seven hours of sleep.",
+        "readyMade": "ready-sleep.png",
+        "headline": "How much sleep do you need?",
+        "imageText": [
+          "HOW MUCH SLEEP DO YOU NEED?",
+          "7+ hours",
+          "a night for adults 18-60",
+          "Free sleep calculator"
+        ],
+        "headlineBand": [
+          282,
+          361
+        ],
+        "title": "How Much Sleep Do You Need? 7+ Hours a Night for Adults 18–60",
+        "description": "How much sleep you need: the CDC says adults 18–60 should generally get at least seven hours a night; teens 13–17 typically need eight to ten. Regular timing matters too. Educational, not medical advice.",
+        "alt": "Calm bedroom with a lit bedside lamp. Text: How much sleep do you need? 7+ hours a night for adults 18-60. Free sleep calculator.",
         "evidence": [
           "adults ages 18–60 should generally get at least seven hours",
           "Teenagers ages 13–17 typically need eight to ten hours."
@@ -233,19 +259,26 @@
       "board": "Fitness Basics",
       "tool": "Free steps calculator",
       "photo": {
-        "background": "PLACEHOLDER-steps.png",
-        "headline": "Daily steps linked to meaningful health benefits",
-        "hero": "7,000",
-        "heroUnit": "steps a day",
-        "title": "About 7,000 Steps a Day Linked to Health Benefits",
-        "description": "Daily step goals: a 2025 review linked about 7,000 steps a day with meaningful health benefits compared with 2,000. Observational, not proof; 10,000 is not a required threshold. Educational, not medical advice.",
-        "alt": "Photo-style pin: about 7,000 daily steps linked to meaningful health benefits.",
+        "readyMade": "ready-steps.png",
+        "headline": "10,000 steps: how many calories?",
+        "imageText": [
+          "10,000 STEPS: HOW MANY CALORIES?",
+          "≈370 kcal",
+          "for a 72 kg (159 lb) walker",
+          "Free steps calculator"
+        ],
+        "headlineBand": [
+          312,
+          385
+        ],
+        "title": "10,000 Steps: How Many Calories? About 370 kcal",
+        "description": "10,000 steps calories: about 370 kcal for an example 72 kg (159 lb), 170 cm walker at a moderate pace. Weight, height, pace and terrain change the estimate. Educational, not medical advice.",
+        "alt": "Walker in white sneakers on a park path. Text: 10,000 steps: how many calories? About 370 kcal for a 72 kg (159 lb) walker. Free steps calculator.",
         "evidence": [
-          "about 7,000 daily steps was associated with meaningful improvements across several health outcomes compared with 2,000 steps",
-          "A 2025 systematic review and dose-response meta-analysis",
-          "These were observational associations, not proof",
-          "Ten thousand steps can be a useful personal goal, but it is not a required medical threshold.",
-          "Is 10,000 steps a day necessary for better health?"
+          "For an example adult weighing 159 lb (72 kg)",
+          "Using the calculator's illustrative 72-kg, 170-cm walker at a moderate pace",
+          "10,000 steps to approximately 370 kcal",
+          "Your weight, height, walking distance, pace, and terrain all influence the estimate"
         ]
       },
       "sheet": {

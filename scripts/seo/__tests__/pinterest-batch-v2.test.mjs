@@ -3,6 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 
 const root = new URL('../../../', import.meta.url);
 const read = (p) => readFileSync(new URL(p, root), 'utf8');
@@ -21,6 +22,15 @@ const parseCsv = (text) => {
   return rows;
 };
 
+test('ready-made photo pins: 1000x1500 PNGs present in backgrounds', async () => {
+  const { default: sharp } = await import('sharp');
+  for (const a of spec.articles) {
+    const m = await sharp(fileURLToPath(new URL(`scripts/pinterest/backgrounds/${a.photo.readyMade}`, root))).metadata();
+    assert.deepEqual([m.width, m.height], [1000, 1500], a.photo.readyMade);
+    assert.ok(a.photo.imageText.length > 0);
+  }
+});
+
 test('spec: 4 articles x 3 formats; headlines <= 8 words; descriptions ~220 chars ending with the disclaimer', () => {
   assert.equal(spec.articles.length, 4);
   for (const a of spec.articles) {
@@ -37,7 +47,7 @@ test('spec: 4 articles x 3 formats; headlines <= 8 words; descriptions ~220 char
   }
 });
 
-test('protein: sheet and video carry RDA 0.8, 1.0-1.2, 1.4-2.0, 1.6-2.4 and the upper-bound note; photo is held', () => {
+test('protein: sheet and video carry RDA 0.8, 1.0-1.2, 1.4-2.0, 1.6-2.4 and the upper-bound note; photo is the owner pin', () => {
   const p = spec.articles.find((a) => a.slug === 'how-much-protein-do-i-need');
   const rows = p.sheet.rows.map((r) => r.value ?? `${r.lo}-${r.hi}`).join(' ');
   for (const v of ['0.8', '1-1.2', '1.4-2', '1.6-2.4']) assert.ok(rows.includes(v), v);
@@ -45,14 +55,15 @@ test('protein: sheet and video carry RDA 0.8, 1.0-1.2, 1.4-2.0, 1.6-2.4 and the 
   const lines = p.video.lines.join(' ');
   for (const v of ['1.0–1.2', '1.4–2.0', '1.6–2.4', 'upper bound']) assert.ok(lines.includes(v), v);
   assert.equal(p.video.hero, 0.8);
-  assert.equal(p.photo.status, 'hold');
+  assert.equal(p.photo.readyMade, 'ready-protein.png');
+  for (const v of ['0.8', '1.0–1.2', '1.4–2.0', '1.6–2.4', 'upper bound']) assert.ok(p.photo.description.includes(v), `photo description ${v}`);
 });
 
 test('outputs: CSV columns, consecutive 09:00 UTC dates, video rows have a thumbnail, media only in public/pins/v2', (t) => {
   if (!existsSync(new URL(DOCS + 'pinterest-bulk.csv', root))) return t.skip('batch not built');
   const [header, ...rows] = parseCsv(read(DOCS + 'pinterest-bulk.csv'));
   assert.deepEqual(header, ['Title', 'Media URL', 'Pinterest board', 'Thumbnail', 'Description', 'Link', 'Publish date', 'Keywords']);
-  assert.equal(rows.length, 11);
+  assert.equal(rows.length, 12);
   const first = Date.parse(`${rows[0][6]}Z`);
   rows.forEach((r, i) => {
     assert.equal(Date.parse(`${r[6]}Z`), first + i * 86400000);
@@ -61,7 +72,6 @@ test('outputs: CSV columns, consecutive 09:00 UTC dates, video rows have a thumb
     assert.ok(existsSync(new URL(`public/pins/v2/${file}`, root)), file);
     if (file.endsWith('.mp4')) assert.match(r[3], /\/pins\/v2\/v2-video__[a-z0-9-]+\.thumb\.png$/);
     else assert.equal(r[3], '');
-    assert.ok(!r[1].includes('protein') || !r[1].includes('photo'), 'held protein photo must not be scheduled');
   });
   const docsMedia = readdirSync(new URL(DOCS, root)).filter((f) => /\.(png|mp4)$/.test(f));
   assert.deepEqual(docsMedia, ['contact-sheet-236px.png'], 'no duplicate media under docs');
