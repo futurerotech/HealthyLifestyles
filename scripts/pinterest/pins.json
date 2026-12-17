@@ -1,0 +1,820 @@
+{
+  "campaign": "pins_2027q1",
+  "variant": "a",
+  "note": "Every number on a pin (data, title, description, alt) must appear in that pin's evidence quotes, and every evidence quote must appear verbatim in the live article. build-batch.mjs enforces both and refuses the pin otherwise.",
+  "pins": [
+    {
+      "slug": "how-much-water-should-you-drink-a-day",
+      "template": "t1",
+      "status": "published",
+      "reason": "Already published by the owner."
+    },
+    {
+      "slug": "how-much-water-should-you-drink-a-day",
+      "template": "t2",
+      "board": "Healthy Eating",
+      "title": "Daily Total Water by Group: Women, Men, Pregnancy, Breastfeeding",
+      "description": "National Academies reference for total water a day (drinks plus food): about 2.7 L for women, 3.7 L for men, 3.0 L in pregnancy and 3.8 L when breastfeeding. Needs rise with heat and exercise. Educational, not medical advice.",
+      "alt": "Bar chart of daily total water: women 2.7 L, men 3.7 L, pregnancy 3.0 L, breastfeeding 3.8 L.",
+      "data": {
+        "title": "Daily total water by group",
+        "unit": "L",
+        "source": "NASEM (food + drinks)",
+        "rows": [
+          {
+            "label": "Adult women",
+            "lo": 0,
+            "hi": 2.7,
+            "text": "~2.7"
+          },
+          {
+            "label": "Adult men",
+            "lo": 0,
+            "hi": 3.7,
+            "text": "~3.7"
+          },
+          {
+            "label": "Pregnant",
+            "lo": 0,
+            "hi": 3,
+            "text": "~3.0"
+          },
+          {
+            "label": "Breastfeeding",
+            "lo": 0,
+            "hi": 3.8,
+            "text": "~3.8"
+          }
+        ]
+      },
+      "evidence": [
+        "Adult women ~2.7 L (91 oz)",
+        "Adult men ~3.7 L (125 oz)",
+        "Pregnant ~3.0 L (101 oz)",
+        "Breastfeeding ~3.8 L (128 oz)",
+        "Needs rise with heat, exercise, pregnancy, and body size."
+      ]
+    },
+    {
+      "slug": "how-much-water-should-you-drink-a-day",
+      "template": "t3",
+      "board": "Health Calculators",
+      "title": "Are You Drinking Enough Water? 3 Simple Checks",
+      "description": "Pale, straw-colored urine and rarely feeling thirsty are practical green lights; dark yellow urine, dry mouth or headache often mean you're behind. Older adults may need a light drinking schedule. Educational, not medical advice.",
+      "alt": "Three hydration checks: urine color and thirst, warning signs, and a drinking schedule for older adults.",
+      "data": {
+        "title": "Drinking enough water? 3 checks",
+        "chip": "Free water calculator inside",
+        "source": "HealthyLifeStyles guide",
+        "steps": [
+          "Pale, straw-colored urine and rarely feeling thirsty are good signs",
+          "Dark yellow urine, dry mouth or headache often mean you're behind",
+          "Older adults: thirst dulls with age, so drink on a light schedule"
+        ]
+      },
+      "evidence": [
+        "Pale, straw-colored urine and rarely feeling thirsty are the two most practical green lights.",
+        "Dark yellow urine, a dry mouth, headache, or afternoon fatigue often mean you're behind.",
+        "The main exception is older adults, whose thirst signal dulls with age — they do better drinking on a light schedule rather than waiting to feel it."
+      ]
+    },
+    {
+      "slug": "how-much-protein-do-i-need",
+      "template": "t1",
+      "board": "Healthy Eating",
+      "title": "How Much Protein Do You Need a Day? RDA vs Active Ranges",
+      "description": "The RDA of 0.8 g per kg of body weight is set to prevent deficiency in a sedentary adult. Active people and muscle builders often use 1.4–2.0 g/kg; older adults 1.0–1.2 g/kg. Ranges, not prescriptions. Educational, not medical advice.",
+      "alt": "Protein guide: RDA 0.8 g per kg; active 1.4 to 2.0 g per kg; older adults 1.0 to 1.2 g per kg.",
+      "data": {
+        "question": "How much protein do you need a day?",
+        "answer": "RDA: 0.8 g per kg of body weight",
+        "source": "RDA; ISSN (see article)",
+        "bullets": [
+          "The RDA is set to prevent deficiency in a sedentary adult",
+          "Active / building muscle: 1.4–2.0 g/kg",
+          "Older adults: 1.0–1.2 g/kg"
+        ]
+      },
+      "evidence": [
+        "The official RDA for protein is 0.8 grams per kilogram of body weight per day",
+        "that is the amount set to prevent deficiency in a sedentary adult",
+        "Active / building muscle: 1.4–2.0 g/kg",
+        "Older adults: 1.0–1.2 g/kg"
+      ]
+    },
+    {
+      "slug": "how-much-protein-do-i-need",
+      "template": "t2",
+      "status": "blocked",
+      "reason": "Owner: blocked until the corrected text is applied. Note: the live article already carries the 2.2 g/kg calculator note added 2026-12-14; owner to confirm which correction is still pending."
+    },
+    {
+      "slug": "how-much-protein-do-i-need",
+      "template": "t3",
+      "board": "Health Calculators",
+      "title": "Find Your Daily Protein Target in 3 Steps (Worked Example)",
+      "description": "Worked example from our protein guide: a 72 kg person using 1.6 g/kg needs 72 × 1.6 = 115 g a day, about 29 g across four meals. Pick a number you can eat consistently. Educational, not medical advice.",
+      "alt": "Three steps: choose 1.6 g per kg, multiply 72 kg to get 115 g a day, split into four meals of about 29 g.",
+      "data": {
+        "title": "Your protein target in 3 steps",
+        "chip": "Free protein calculator inside",
+        "source": "HealthyLifeStyles worked example",
+        "steps": [
+          "Pick a range for your goal, e.g. 1.6 g/kg",
+          "Multiply by body weight: 72 × 1.6 = 115 g a day",
+          "Split across four meals: about 29 g each"
+        ]
+      },
+      "evidence": [
+        "could use 1.6 g/kg: 72 × 1.6 = 115 g a day, about 29 g across four meals.",
+        "most people pick a number they can eat consistently."
+      ]
+    },
+    {
+      "slug": "how-to-calculate-your-macros",
+      "template": "t1",
+      "board": "Healthy Eating",
+      "title": "How to Calculate Your Macros: Protein First, Then Fat, Then Carbs",
+      "description": "Start from your calorie target: set protein at about 1.6–2.2 g per kg of body weight, fat at roughly 0.8–1 g per kg, and fill the rest with carbs. Protein and carbs have 4 calories per gram; fat has 9. Educational, not medical advice.",
+      "alt": "Macro method: protein 1.6 to 2.2 g per kg, fat 0.8 to 1 g per kg, carbs fill the remaining calories.",
+      "data": {
+        "question": "How do you calculate your macros?",
+        "answer": "Protein first, then fat, then carbs",
+        "source": "HealthyLifeStyles guide",
+        "bullets": [
+          "Protein: about 1.6–2.2 g per kg of body weight",
+          "Fat: roughly 0.8–1 g per kg",
+          "Carbs fill the rest of your calories"
+        ]
+      },
+      "evidence": [
+        "set protein first at about 1.6–2.2 g per kilogram of body weight, add fat at roughly 0.8–1 g per kg, and fill the rest with carbs",
+        "Protein and carbs have 4 calories per gram; fat has 9."
+      ]
+    },
+    {
+      "slug": "how-to-calculate-your-macros",
+      "template": "t2",
+      "board": "Healthy Eating",
+      "title": "Calories per Gram: Protein, Carbs, Alcohol and Fat",
+      "description": "Protein and carbohydrate give about 4 calories per gram, alcohol 7 and fat about 9. Your macro targets are your calorie target split into protein, carbs and fat. Educational, not medical advice.",
+      "alt": "Bar chart of calories per gram: protein 4, carbohydrate 4, alcohol 7, fat 9.",
+      "data": {
+        "title": "Calories per gram",
+        "unit": "kcal/g",
+        "source": "HealthyLifeStyles macros guide",
+        "rows": [
+          {
+            "label": "Protein",
+            "lo": 0,
+            "hi": 4,
+            "text": "4"
+          },
+          {
+            "label": "Carbohydrate",
+            "lo": 0,
+            "hi": 4,
+            "text": "4"
+          },
+          {
+            "label": "Alcohol",
+            "lo": 0,
+            "hi": 7,
+            "text": "7"
+          },
+          {
+            "label": "Fat",
+            "lo": 0,
+            "hi": 9,
+            "text": "9"
+          }
+        ]
+      },
+      "evidence": [
+        "Protein and carbohydrate give about 4 calories per gram; fat gives about 9.",
+        "(Alcohol, at 7 calories per gram, is a fourth energy source",
+        "Your macro targets are just your calorie target divided into those three buckets."
+      ]
+    },
+    {
+      "slug": "how-to-calculate-your-macros",
+      "template": "t3",
+      "board": "Health Calculators",
+      "title": "Macros for a 2,000-Calorie Day: A 70 kg Worked Example",
+      "description": "Worked example from our macros guide: a 70 kg person eating 2,000 calories might land on roughly 140 g protein (560 cal), 60 g fat (540 cal) and 225 g carbs (900 cal). Educational, not medical advice.",
+      "alt": "Worked example for 2,000 calories: 140 g protein, 60 g fat, 225 g carbs.",
+      "data": {
+        "title": "Macros for 2,000 calories (70 kg)",
+        "chip": "Free macro calculator inside",
+        "source": "HealthyLifeStyles worked example",
+        "steps": [
+          "Protein: roughly 140 g (560 cal)",
+          "Fat: roughly 60 g (540 cal)",
+          "Carbs: roughly 225 g (900 cal)"
+        ]
+      },
+      "evidence": [
+        "a 70 kg (154 lb) person eating 2,000 calories might land on roughly 140 g protein (560 cal), 60 g fat (540 cal), and 225 g carbs (900 cal)."
+      ]
+    },
+    {
+      "slug": "what-time-should-you-go-to-bed-sleep-cycles-explained",
+      "template": "t1",
+      "board": "Sleep Tips",
+      "title": "What Time Should You Go to Bed to Wake at 7 AM?",
+      "description": "Our Sleep Calculator suggests 9:45 PM for nine hours of assumed sleep or 11:15 PM for seven and a half hours, including 15 minutes to fall asleep. Real cycles vary, about 80–100 minutes. Educational, not medical advice.",
+      "alt": "Bedtime for a 7 AM wake-up: 9:45 PM for nine hours or 11:15 PM for seven and a half hours.",
+      "data": {
+        "question": "Bedtime to wake at 7:00 AM?",
+        "answer": "9:45 PM (nine hours) or 11:15 PM (seven and a half)",
+        "source": "HealthyLifeStyles Sleep Calculator; NIH",
+        "bullets": [
+          "Both include 15 minutes to fall asleep",
+          "Sleep cycles vary: about 80–100 minutes",
+          "Adults 18–60: at least seven hours (CDC)"
+        ]
+      },
+      "evidence": [
+        "if you need to wake at 7:00 AM, the HealthyLifeStyles Sleep Calculator suggests 9:45 PM for nine hours of assumed sleep, or 11:15 PM for seven and a half hours. These estimates include 15 minutes to fall asleep.",
+        "NIH describes cycles of approximately 80–100 minutes",
+        "adults ages 18–60 should generally get at least seven hours"
+      ]
+    },
+    {
+      "slug": "what-time-should-you-go-to-bed-sleep-cycles-explained",
+      "template": "t2",
+      "board": "Sleep Tips",
+      "title": "How Much Sleep Do You Need by Age? CDC Ranges",
+      "description": "CDC age-based recommendations: teens 13–17 typically need eight to ten hours; adults 18–60 at least seven hours; adults 61–64 about seven to nine; adults 65 and older about seven to eight. Educational, not medical advice.",
+      "alt": "Chart of sleep hours by age: teens 8 to 10, adults 18 to 60 at least 7, ages 61 to 64 7 to 9, 65 and older 7 to 8.",
+      "data": {
+        "title": "Sleep by age (hours a day)",
+        "unit": "h",
+        "source": "CDC",
+        "rows": [
+          {
+            "label": "Teens 13–17",
+            "lo": 8,
+            "hi": 10,
+            "text": "8–10"
+          },
+          {
+            "label": "Adults 18–60",
+            "lo": 7,
+            "hi": 7.4,
+            "text": "7+"
+          },
+          {
+            "label": "Adults 61–64",
+            "lo": 7,
+            "hi": 9,
+            "text": "7–9"
+          },
+          {
+            "label": "Adults 65+",
+            "lo": 7,
+            "hi": 8,
+            "text": "7–8"
+          }
+        ]
+      },
+      "evidence": [
+        "adults ages 18–60 should generally get at least seven hours, adults 61–64 about seven to nine hours, and adults 65 and older about seven to eight hours per day. Teenagers ages 13–17 typically need eight to ten hours."
+      ]
+    },
+    {
+      "slug": "what-time-should-you-go-to-bed-sleep-cycles-explained",
+      "template": "t3",
+      "board": "Health Calculators",
+      "title": "Plan Your Bedtime in 3 Steps (Sleep Calculator Method)",
+      "description": "Pick your wake-up time, count back 90-minute cycles (a planning approximation, not a measurement) and add 15 minutes to fall asleep. Sufficient, regular sleep matters more than exact cycle timing. Educational, not medical advice.",
+      "alt": "Three bedtime steps: choose wake time, count back 90-minute cycles, add 15 minutes to fall asleep.",
+      "data": {
+        "title": "Plan a bedtime in 3 steps",
+        "chip": "Free sleep calculator inside",
+        "source": "HealthyLifeStyles Sleep Calculator",
+        "steps": [
+          "Pick the time you need to wake up",
+          "Count back 90-minute cycles (an approximation)",
+          "Add 15 minutes to fall asleep"
+        ]
+      },
+      "evidence": [
+        "The calculator uses two constants: 90 minutes per modeled cycle and 15 minutes to fall asleep.",
+        "Ninety minutes is a useful planning approximation",
+        "Begin with a practical wake time and work backward"
+      ]
+    },
+    {
+      "slug": "how-long-should-you-nap-best-length-and-timing",
+      "template": "t1",
+      "board": "Sleep Tips",
+      "title": "How Long Should a Nap Be? The 10–20 Minute Power Nap",
+      "description": "For many adults on a daytime schedule, a short nap of about 10–20 minutes can improve alertness without a long period of grogginess. Early afternoon (around 2–4 PM) is a common window. A nap can't replace nighttime sleep. Educational, not medical advice.",
+      "alt": "Nap guide: about 10 to 20 minutes, early afternoon around 2 to 4 PM, naps do not replace night sleep.",
+      "data": {
+        "question": "How long should a nap be?",
+        "answer": "About 10–20 minutes for many adults",
+        "source": "CDC/NIOSH; NIH",
+        "bullets": [
+          "Early afternoon, around 2–4 PM, is a common window",
+          "A 90-minute nap is longer, not a guaranteed full cycle",
+          "A nap can't replace nighttime sleep"
+        ]
+      },
+      "evidence": [
+        "a short nap of about 10–20 minutes can improve alertness without a long period of post-nap grogginess",
+        "around 2–4 PM",
+        "A 90-minute nap is a longer sleep opportunity, not a guarantee of one complete restorative cycle.",
+        "it cannot replace the full benefits of adequate nighttime sleep"
+      ]
+    },
+    {
+      "slug": "how-long-should-you-nap-best-length-and-timing",
+      "template": "t2",
+      "board": "Sleep Tips",
+      "title": "Nap Lengths Compared: Power Nap vs 90 Minutes",
+      "description": "A 10–20-minute power nap versus a 90-minute option, and why real sleep cycles (about 80–100 minutes) vary. A short nap may reduce the risk of prolonged grogginess. Educational, not medical advice.",
+      "alt": "Chart comparing a 10 to 20 minute power nap, a 90 minute nap and sleep cycles of 80 to 100 minutes.",
+      "data": {
+        "title": "Nap lengths compared",
+        "unit": "min",
+        "source": "HealthyLifeStyles Nap Calculator; NIH",
+        "rows": [
+          {
+            "label": "Power nap",
+            "lo": 10,
+            "hi": 20,
+            "text": "10–20"
+          },
+          {
+            "label": "Sleep cycle (varies)",
+            "lo": 80,
+            "hi": 100,
+            "text": "80–100"
+          },
+          {
+            "label": "Longer nap option",
+            "lo": 0,
+            "hi": 90,
+            "text": "90"
+          }
+        ]
+      },
+      "evidence": [
+        "a 10–20-minute power-nap window and a 90-minute option",
+        "the NIH describes cycles of approximately 80–100 minutes",
+        "A short nap often works well for a quick daytime alertness boost and may reduce the risk of prolonged grogginess."
+      ]
+    },
+    {
+      "slug": "how-long-should-you-nap-best-length-and-timing",
+      "template": "t3",
+      "board": "Health Calculators",
+      "title": "Take a Better Nap in 3 Steps",
+      "description": "Note when you expect to fall asleep, set an alarm 10–20 minutes later, and give yourself time before driving if you feel groggy. Lying down isn't the same as sleeping. Educational, not medical advice.",
+      "alt": "Three nap steps: note your fall-asleep time, alarm 10 to 20 minutes later, wait before driving if groggy.",
+      "data": {
+        "title": "A better nap in 3 steps",
+        "chip": "Free nap calculator inside",
+        "source": "HealthyLifeStyles Nap Calculator",
+        "steps": [
+          "Note when you expect to fall asleep",
+          "Set an alarm 10–20 minutes later",
+          "Feel groggy? Wait before driving"
+        ]
+      },
+      "evidence": [
+        "the input is when you expect to drift off",
+        "a 10–20-minute power-nap window",
+        "Give yourself time before driving, making urgent decisions, or operating equipment if you feel groggy.",
+        "lying on the sofa for 15 minutes is not the same as sleeping for 15 minutes"
+      ]
+    },
+    {
+      "slug": "how-many-calories-burn-walking-10000-steps",
+      "template": "t1",
+      "board": "Fitness Basics",
+      "title": "How Many Calories Do 10,000 Steps Burn?",
+      "description": "For an example 72 kg, 170 cm walker at a moderate pace, 10,000 steps is about 370 kcal. Weight, height, pace and terrain change the number. About 7,000 steps a day was linked with meaningful benefits versus 2,000 (observational). Educational, not medical advice.",
+      "alt": "10,000 steps is about 370 kcal for a 72 kg, 170 cm walker; 7,000 steps linked with benefits versus 2,000.",
+      "data": {
+        "question": "Calories burned in 10,000 steps?",
+        "answer": "About 370 kcal for a 72 kg, 170 cm walker",
+        "source": "Compendium (METs); 2025 review",
+        "bullets": [
+          "Weight, height, pace and terrain change it",
+          "About 7,000 steps/day linked to benefits vs 2,000",
+          "Watch calorie numbers are less dependable"
+        ]
+      },
+      "evidence": [
+        "Using the calculator's illustrative 72-kg, 170-cm walker at a moderate pace",
+        "10,000 steps to approximately 370 kcal",
+        "Your weight, height, walking distance, pace, and terrain all influence the estimate",
+        "about 7,000 daily steps was associated with meaningful improvements across several health outcomes compared with 2,000 steps",
+        "calorie-expenditure estimates were much less dependable",
+        "A 2025 systematic review and dose-response meta-analysis"
+      ]
+    },
+    {
+      "slug": "how-many-calories-burn-walking-10000-steps",
+      "template": "t2",
+      "board": "Fitness Basics",
+      "title": "Steps to Calories: 5,000, 8,000 and 10,000 Steps",
+      "description": "Estimated calories for an example 72 kg, 170 cm walker at a moderate pace: about 185 kcal for 5,000 steps, 296 for 8,000 and 370 for 10,000. Rounded model outputs, not measurements. Educational, not medical advice.",
+      "alt": "Bar chart: 5,000 steps about 185 kcal, 8,000 steps 296 kcal, 10,000 steps 370 kcal.",
+      "data": {
+        "title": "Steps to calories (72 kg, 170 cm)",
+        "unit": "kcal",
+        "source": "HealthyLifeStyles calculator model",
+        "rows": [
+          {
+            "label": "5,000 steps",
+            "lo": 0,
+            "hi": 185,
+            "text": "~185"
+          },
+          {
+            "label": "8,000 steps",
+            "lo": 0,
+            "hi": 296,
+            "text": "~296"
+          },
+          {
+            "label": "10,000 steps",
+            "lo": 0,
+            "hi": 370,
+            "text": "~370"
+          }
+        ]
+      },
+      "evidence": [
+        "Using the calculator's illustrative 72-kg, 170-cm walker at a moderate pace, 5,000 steps correspond to approximately 185 kcal, 8,000 steps to approximately 296 kcal, and 10,000 steps to approximately 370 kcal. The calorie figures are rounded model outputs, not directly measured exercise expenditure."
+      ]
+    },
+    {
+      "slug": "how-many-calories-burn-walking-10000-steps",
+      "template": "t3",
+      "board": "Health Calculators",
+      "title": "How a Steps-to-Calories Estimate Works, in 3 Steps",
+      "description": "Step length is estimated from height (× 0.415 for men, × 0.413 for women), distance is step length × steps, and calories come from 3.5 METs × weight × time. A population shortcut, not a measurement. Educational, not medical advice.",
+      "alt": "Three steps: height times 0.415 or 0.413 for step length, multiply by steps, then 3.5 METs times weight times hours.",
+      "data": {
+        "title": "Steps to calories, step by step",
+        "chip": "Free steps calculator inside",
+        "source": "HealthyLifeStyles calculator method",
+        "steps": [
+          "Step length = height × 0.415 (men) or 0.413 (women)",
+          "Distance = step length × number of steps",
+          "Calories ≈ 3.5 METs × weight (kg) × hours"
+        ]
+      },
+      "evidence": [
+        "The tool estimates step length using height multiplied by 0.415 for men or 0.413 for women, then multiplies that estimated length by the number of steps.",
+        "approximately 3.5 metabolic equivalents (METs)",
+        "combines METs, body mass in kilograms, and walking time in hours",
+        "This is a population-based shortcut, not an actual stride measurement"
+      ]
+    },
+    {
+      "slug": "intermittent-fasting-for-beginners",
+      "template": "t1",
+      "board": "Healthy Eating",
+      "title": "What Is 16:8 Intermittent Fasting? A Beginner's Answer",
+      "description": "16:8 means eating within an 8-hour window and fasting for 16. Beginners can try 14:10 for a week or two first. Fasting isn't for everyone: skip it or talk to a clinician if pregnant, with an eating-disorder history, or on blood-sugar-lowering medicine. Educational, not medical advice.",
+      "alt": "16:8 fasting: eat within 8 hours, fast 16; try 14:10 first; not for everyone.",
+      "data": {
+        "question": "What is 16:8 intermittent fasting?",
+        "answer": "Eat within an 8-hour window, fast for 16",
+        "source": "HealthyLifeStyles guide",
+        "bullets": [
+          "New to this? Try 14:10 for a week or two",
+          "Water, black coffee and plain tea keep you fasted",
+          "Not for everyone: ask a clinician first if at risk"
+        ]
+      },
+      "evidence": [
+        "The most popular schedule, 16:8, has you eat within an 8-hour window and fast for 16.",
+        "New to this? Try 14:10 for a week or two, then move to 16:8.",
+        "Black coffee, plain tea, and water are fine.",
+        "Fasting is not for everyone. Skip it, or talk to a clinician first, if you are pregnant or breastfeeding, have a history of an eating disorder, or take medicine that lowers blood sugar"
+      ]
+    },
+    {
+      "slug": "intermittent-fasting-for-beginners",
+      "template": "t2",
+      "board": "Healthy Eating",
+      "title": "Intermittent Fasting: How Long Before You See Results?",
+      "description": "Most people need 2–4 weeks to settle into an eating window, and visible changes usually follow a consistent deficit over 6–12 weeks. Early scale drops are mostly water. Educational, not medical advice.",
+      "alt": "Chart: 2 to 4 weeks to settle into a window, 6 to 12 weeks for visible changes.",
+      "data": {
+        "title": "Fasting: when results show",
+        "unit": "weeks",
+        "source": "HealthyLifeStyles guide",
+        "rows": [
+          {
+            "label": "Settle into a window",
+            "lo": 2,
+            "hi": 4,
+            "text": "2–4"
+          },
+          {
+            "label": "Visible changes (with a deficit)",
+            "lo": 6,
+            "hi": 12,
+            "text": "6–12"
+          }
+        ]
+      },
+      "evidence": [
+        "Most people need 2–4 weeks to settle into a window without watching the clock, and visible changes usually follow a consistent deficit over 6–12 weeks. Early scale drops are mostly water"
+      ]
+    },
+    {
+      "slug": "intermittent-fasting-for-beginners",
+      "template": "t3",
+      "board": "Health Calculators",
+      "title": "Start Intermittent Fasting in 3 Gentle Steps",
+      "description": "Try 14:10 for a week or two, move to 16:8 only if it feels easy, and build meals around protein and whole foods in your eating window. A schedule you keep beats a stricter one you abandon. Educational, not medical advice.",
+      "alt": "Three fasting steps: start with 14:10, move to 16:8 if easy, build meals around protein and whole foods.",
+      "data": {
+        "title": "Start fasting in 3 gentle steps",
+        "chip": "Free fasting calculator inside",
+        "source": "HealthyLifeStyles guide",
+        "steps": [
+          "Start with 14:10 for a week or two",
+          "Move to 16:8 only if it feels easy",
+          "Build meals around protein and whole foods"
+        ]
+      },
+      "evidence": [
+        "New to this? Try 14:10 for a week or two, then move to 16:8.",
+        "Start gentle, and only tighten the window if it feels easy.",
+        "build meals around protein and whole foods",
+        "a schedule you keep beats a stricter one you abandon"
+      ]
+    },
+    {
+      "slug": "how-to-build-a-meal-plan",
+      "template": "t1",
+      "board": "Healthy Eating",
+      "title": "How Much Protein Should Each Meal Have?",
+      "description": "Aim for roughly 0.4 g per kg of body weight per meal, about 25–40 g for most people, spread across three or four meals. The Dietary Guidelines for Americans, 2025–2030 set a general daily target of 1.2–1.6 g/kg. Educational, not medical advice.",
+      "alt": "Protein per meal: about 0.4 g per kg, 25 to 40 g; daily general target 1.2 to 1.6 g per kg.",
+      "data": {
+        "question": "How much protein per meal?",
+        "answer": "About 0.4 g/kg per meal, 25–40 g",
+        "source": "DGA 2025–2030; HealthyLifeStyles",
+        "bullets": [
+          "Spread protein across three or four meals",
+          "General daily target: 1.2–1.6 g/kg (DGA 2025–2030)",
+          "People who train often use up to 2.2 g/kg"
+        ]
+      },
+      "evidence": [
+        "Aim for roughly 0.4 g per kg of body weight per meal — about 25–40 g for most people",
+        "Spread protein across three or four meals",
+        "The Dietary Guidelines for Americans, 2025–2030 set a general target of 1.2–1.6 g/kg a day",
+        "people who train regularly often use up to 2.2 g/kg"
+      ]
+    },
+    {
+      "slug": "how-to-build-a-meal-plan",
+      "template": "t2",
+      "board": "Healthy Eating",
+      "title": "A Sample 2,000 kcal High-Protein Day, Meal by Meal",
+      "description": "An example day of about 145 g protein for a person who trains regularly: breakfast 35 g, lunch 45 g, dinner 40 g and a snack of 25 g. An example, not a prescription. Educational, not medical advice.",
+      "alt": "Bar chart of protein per meal: breakfast 35 g, lunch 45 g, dinner 40 g, snack 25 g; about 145 g a day.",
+      "data": {
+        "title": "Sample 2,000 kcal day: protein",
+        "unit": "g",
+        "source": "HealthyLifeStyles example",
+        "rows": [
+          {
+            "label": "Breakfast",
+            "lo": 0,
+            "hi": 35,
+            "text": "35"
+          },
+          {
+            "label": "Lunch",
+            "lo": 0,
+            "hi": 45,
+            "text": "45"
+          },
+          {
+            "label": "Dinner",
+            "lo": 0,
+            "hi": 40,
+            "text": "40"
+          },
+          {
+            "label": "Snack",
+            "lo": 0,
+            "hi": 25,
+            "text": "25"
+          }
+        ]
+      },
+      "evidence": [
+        "Breakfast Greek yogurt, berries, oats ~450 35 g Lunch Chicken, rice, vegetables ~650 45 g Dinner Salmon, potatoes, salad ~600 40 g Snack Cottage cheese & fruit ~300 25 g",
+        "A sample 2,000 kcal day with about 145 g of protein, for a person who trains regularly. An example, not a prescription."
+      ]
+    },
+    {
+      "slug": "how-to-build-a-meal-plan",
+      "template": "t3",
+      "board": "Health Calculators",
+      "title": "Build a Simple Meal Plan in 3 Steps",
+      "description": "Set your calories, lock in protein (most adults can start at 1.2–1.6 g/kg; people who train often use up to 2.2) and split the day: 25% breakfast, 35% lunch, 30% dinner, 10% snack. Educational, not medical advice.",
+      "alt": "Three meal-plan steps: set calories, protein 1.2 to 1.6 g per kg, split 25, 35, 30 and 10 percent.",
+      "data": {
+        "title": "A meal plan in 3 steps",
+        "chip": "Free meal plan generator inside",
+        "source": "HealthyLifeStyles; DGA 2025–2030",
+        "steps": [
+          "Set your daily calories",
+          "Lock in protein: 1.2–1.6 g/kg for most adults",
+          "Split: 25% breakfast, 35% lunch, 30% dinner, 10% snack"
+        ]
+      },
+      "evidence": [
+        "Set your calories",
+        "Lock in protein — most adults can start at 1.2–1.6 g/kg (the Dietary Guidelines for Americans, 2025–2030 target); people who train regularly often use up to 2.2 g/kg.",
+        "a common split is 25% breakfast, 35% lunch, 30% dinner, 10% snack."
+      ]
+    },
+    {
+      "slug": "how-to-calculate-target-heart-rate-zones-karvonen",
+      "template": "t1",
+      "board": "Fitness Basics",
+      "title": "What Is the Karvonen Target Heart Rate Formula?",
+      "description": "Target heart rate = resting heart rate + intensity × heart-rate reserve (max minus resting). Example: age 30, resting 65 bpm gives a first zone of 128–140 bpm. Beta blockers can blunt heart-rate rise. Educational, not medical advice.",
+      "alt": "Karvonen formula: target = resting + intensity times reserve; example zone 1 of 128 to 140 bpm.",
+      "data": {
+        "question": "What is the Karvonen formula?",
+        "answer": "Target = resting HR + intensity × reserve",
+        "source": "AHA; Cleveland Clinic (see article)",
+        "bullets": [
+          "Reserve = estimated max HR − resting HR",
+          "Age 30, resting 65 bpm: zone 1 is 128–140 bpm",
+          "Beta blockers can blunt the rise in heart rate"
+        ]
+      },
+      "evidence": [
+        "Target HR = Resting HR + intensity fraction × (Estimated maximum HR − Resting HR).",
+        "The expression inside parentheses is the heart-rate reserve.",
+        "Consider a 30-year-old with a carefully measured resting pulse of 65 bpm",
+        "These form the tool's first zone: 128–140 bpm",
+        "Beta blockers can blunt the expected rise in heart rate.",
+        "Zone 1 — Very light 50–60%"
+      ]
+    },
+    {
+      "slug": "how-to-calculate-target-heart-rate-zones-karvonen",
+      "template": "t2",
+      "board": "Fitness Basics",
+      "title": "% of Max Heart Rate vs % of Heart-Rate Reserve",
+      "description": "Two different scales give different numbers. For max 190 bpm and rest 65 bpm: 60% of max is 114 bpm vs 140 bpm by reserve; 70% of max is 133 bpm vs 153 bpm by reserve. Educational, not medical advice.",
+      "alt": "Chart: 60 percent of max 114 bpm vs 140 by reserve; 70 percent of max 133 bpm vs 153 by reserve.",
+      "data": {
+        "title": "% max HR vs % reserve (age 30)",
+        "unit": "bpm",
+        "source": "HealthyLifeStyles worked example",
+        "rows": [
+          {
+            "label": "60% of max",
+            "lo": 0,
+            "hi": 114,
+            "text": "114"
+          },
+          {
+            "label": "60% of reserve",
+            "lo": 0,
+            "hi": 140,
+            "text": "140"
+          },
+          {
+            "label": "70% of max",
+            "lo": 0,
+            "hi": 133,
+            "text": "133"
+          },
+          {
+            "label": "70% of reserve",
+            "lo": 0,
+            "hi": 153,
+            "text": "153"
+          }
+        ]
+      },
+      "evidence": [
+        "For the age-30 example with maximum 190 bpm and resting 65 bpm, 60% of maximum is 114 bpm , while 60% of reserve plus rest is 140 bpm .",
+        "For maximum 190 bpm and rest 65 bpm, the answers are 133 bpm and 153 bpm, respectively.",
+        "Seventy percent of maximum",
+        "a 70% HRR target uses 70% of the difference"
+      ]
+    },
+    {
+      "slug": "how-to-calculate-target-heart-rate-zones-karvonen",
+      "template": "t3",
+      "status": "published",
+      "reason": "Already published by the owner."
+    },
+    {
+      "slug": "how-to-build-a-four-week-strength-training-program",
+      "template": "t1",
+      "board": "Fitness Basics",
+      "title": "How Heavy Should Each Set Be? Using Your One-Rep Max",
+      "description": "Multiply your one-rep max by the planned percentage. Example: a 225 lb squat 1RM at 80% is 180 lb; a week-4 deload at 65% rounds to 145 lb. Rest 2–3 minutes for strength or 60–90 seconds for hypertrophy. Educational, not medical advice.",
+      "alt": "Training weight from 1RM: 225 lb at 80 percent is 180 lb; deload at 65 percent about 145 lb.",
+      "data": {
+        "question": "How heavy should each set be?",
+        "answer": "Your 1RM × the planned percentage",
+        "source": "HealthyLifeStyles builder; ACSM",
+        "bullets": [
+          "225 lb squat 1RM: week 1 at 80% = 180 lb",
+          "Week 4 deload at 65%: about 145 lb",
+          "Rest 2–3 min (strength) or 60–90 s (hypertrophy)"
+        ]
+      },
+      "evidence": [
+        "Week 1 uses 80% of 1RM: 225 x 0.80 = 180 lb.",
+        "The fourth week uses 65%: 146.25 lb, rounded to 145 lb.",
+        "The current Strength mode displays 2–3 minutes between working sets, while Hypertrophy mode displays 60–90 seconds",
+        "Percentage-based programming multiplies that reference weight by a planned intensity.",
+        "Week 4: Deload"
+      ]
+    },
+    {
+      "slug": "how-to-build-a-four-week-strength-training-program",
+      "template": "t2",
+      "board": "Fitness Basics",
+      "title": "A 4-Week Squat Block From a 225 lb One-Rep Max",
+      "description": "Worked example (Intermediate Strength): week 1 at 80% = 180 lb, week 2 at 82% ≈ 185 lb, week 3 at 85% ≈ 190 lb, then a week-4 deload at 65% ≈ 145 lb. Educational, not medical advice.",
+      "alt": "Bar chart of squat weights: week 1 180 lb, week 2 185 lb, week 3 190 lb, week 4 deload 145 lb.",
+      "data": {
+        "title": "4-week squat block (1RM 225 lb)",
+        "unit": "lb",
+        "source": "HealthyLifeStyles worked example",
+        "rows": [
+          {
+            "label": "Week 1 (80%)",
+            "lo": 0,
+            "hi": 180,
+            "text": "180"
+          },
+          {
+            "label": "Week 2 (82%)",
+            "lo": 0,
+            "hi": 185,
+            "text": "185"
+          },
+          {
+            "label": "Week 3 (85%)",
+            "lo": 0,
+            "hi": 190,
+            "text": "190"
+          },
+          {
+            "label": "Week 4 deload (65%)",
+            "lo": 0,
+            "hi": 145,
+            "text": "145"
+          }
+        ]
+      },
+      "evidence": [
+        "Consider a hypothetical lifter with an estimated squat 1RM of 225 pounds who selects Intermediate Strength. Week 1 uses 80% of 1RM: 225 x 0.80 = 180 lb. Week 2 uses 82%: 184.5 lb, rounded to 185 lb. Week 3 uses 85%: 191.25 lb, rounded to 190 lb. The fourth week uses 65%: 146.25 lb, rounded to 145 lb.",
+        "Week 4: Deload"
+      ]
+    },
+    {
+      "slug": "how-to-build-a-four-week-strength-training-program",
+      "template": "t3",
+      "board": "Health Calculators",
+      "title": "Build a 4-Week Strength Program in 3 Steps",
+      "description": "Choose your lifts and a conservative one-rep max, pick a strength or hypertrophy goal and 2–5 training days a week, then train three weeks and deload in week four. A template, not individual coaching. Educational, not medical advice.",
+      "alt": "Three program steps: pick lifts and a conservative 1RM, choose goal and 2 to 5 days, train 3 weeks then deload.",
+      "data": {
+        "title": "A 4-week program in 3 steps",
+        "chip": "Free program builder inside",
+        "source": "HealthyLifeStyles Strength Program Builder",
+        "steps": [
+          "Choose your lifts and a conservative 1RM",
+          "Pick strength or hypertrophy, 2–5 days a week",
+          "Train three weeks, then deload in week four"
+        ]
+      },
+      "evidence": [
+        "choose your lifts, estimate your one-repetition maximum (1RM), select a strength or muscle-growth goal",
+        "choose two to five training days per week",
+        "You may use a conservative estimated 1RM",
+        "three training weeks with changing load",
+        "During its final week, the builder reduces prescribed load and training volume. This planned lighter period is called a deload.",
+        "A four-week strength training program"
+      ]
+    }
+  ]
+}

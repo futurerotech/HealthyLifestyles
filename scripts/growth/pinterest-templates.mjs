@@ -22,6 +22,14 @@ function wrap(text, maxChars) {
 const textBlock = (lines, x, y, size, weight, color, lh = 1.18) =>
   lines.map((l, i) => `<text x="${x}" y="${y + i * size * lh}" font-family="${FONT}" font-size="${size}" font-weight="${weight}" fill="${color}">${esc(l)}</text>`).join('');
 
+
+// Source line: 26px, shrunk for long text so it always fits the 880px safe width
+// (about 0.5em average glyph width for this font stack).
+const sourceLine = (text, y) => {
+  const size = Math.min(26, Math.floor(880 / (text.length * 0.5)));
+  return `<text x="60" y="${y}" font-family="${FONT}" font-size="${size}" fill="${C.muted}">${esc(text)}</text>`;
+};
+
 // Footer sits above the bottom 200px that the Pinterest UI overlays.
 const footer = () => `
   <rect x="60" y="1190" width="880" height="96" rx="20" fill="${C.dark}"/>
@@ -39,7 +47,7 @@ const frame = (inner) => `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" h
 </svg>`;
 
 // T1 "Answer": question, one-line answer with the article's numbers, three bullets.
-function t1({ question, answer, bullets, source }) {
+export function t1({ question, answer, bullets, source }) {
   let y = 170;
   const q = wrap(question, 22); const qSvg = textBlock(q, 60, y, 76, 800, C.dark); y += q.length * 90 + 40;
   const aBox = `<rect x="60" y="${y}" width="880" height="190" rx="24" fill="${C.mint}" stroke="${C.green}" stroke-width="3"/>`;
@@ -48,11 +56,11 @@ function t1({ question, answer, bullets, source }) {
     const lines = wrap(t, 38); const yy = y + i * 150;
     return `<circle cx="84" cy="${yy - 14}" r="10" fill="${C.green}"/>` + textBlock(lines, 112, yy, 36, 500, C.dark);
   }).join('');
-  return frame(qSvg + aBox + a + b + `<text x="60" y="1150" font-family="${FONT}" font-size="26" fill="${C.muted}">Source: ${esc(source)} · Educational, not medical advice</text>`);
+  return frame(qSvg + aBox + a + b + sourceLine(`Source: ${source} · Educational, not medical advice`, 1150));
 }
 
 // T2 "Chart": headline, up to 5 labelled bars rebuilt from the article's own table/list.
-function t2({ title, unit, rows, source }) {
+export function t2({ title, unit, rows, source }) {
   let y = 170;
   const tSvg = textBlock(wrap(title, 24), 60, y, 70, 800, C.dark); y += wrap(title, 24).length * 84 + 50;
   const max = Math.max(...rows.map((r) => r.hi));
@@ -63,11 +71,11 @@ function t2({ title, unit, rows, source }) {
       + `<rect x="${x0}" y="${yy + 22}" width="${Math.max(x1 - x0, 46)}" height="46" rx="23" fill="${C.green}"/>`
       + `<text x="940" y="${yy}" text-anchor="end" font-family="${FONT}" font-size="34" font-weight="800" fill="${C.green700}">${esc(r.text)} ${esc(unit)}</text>`;
   }).join('');
-  return frame(tSvg + bars + `<text x="60" y="1150" font-family="${FONT}" font-size="26" fill="${C.muted}">Source: ${esc(source)} · Ranges, not prescriptions</text>`);
+  return frame(tSvg + bars + sourceLine(`Source: ${source} · Ranges, not prescriptions`, 1150));
 }
 
 // T3 "Steps": numbered steps plus a calculator chip.
-function t3({ title, steps, chip, source }) {
+export function t3({ title, steps, chip, source }) {
   let y = 170;
   const tSvg = textBlock(wrap(title, 24), 60, y, 70, 800, C.dark); y += wrap(title, 24).length * 84 + 50;
   const s = steps.map((t, i) => {
@@ -76,7 +84,7 @@ function t3({ title, steps, chip, source }) {
       + textBlock(lines, 172, yy + 10, 38, 600, C.dark);
   }).join('');
   const chipSvg = `<rect x="60" y="1060" width="${chip.length * 19 + 60}" height="64" rx="32" fill="${C.mint}" stroke="${C.green}" stroke-width="2"/><text x="90" y="1102" font-family="${FONT}" font-size="30" font-weight="700" fill="${C.green700}">${esc(chip)}</text>`;
-  return frame(tSvg + s + chipSvg + `<text x="60" y="1160" font-family="${FONT}" font-size="26" fill="${C.muted}">Source: ${esc(source)} · Educational, not medical advice</text>`);
+  return frame(tSvg + s + chipSvg + sourceLine(`Source: ${source} · Educational, not medical advice`, 1160));
 }
 
 // Sample pins: wording and numbers copied from the live articles (2026-12-13).
@@ -110,7 +118,8 @@ export const PINS = [
   },
 ];
 
-const out = process.argv[2];
+// Render only when run directly (the batch builder imports the templates).
+const out = process.argv[1] && import.meta.url.endsWith(process.argv[1].split(/[\\/]/).pop()) ? process.argv[2] : undefined;
 if (out) {
   mkdirSync(out, { recursive: true });
   for (const p of PINS) {
