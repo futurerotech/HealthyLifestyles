@@ -156,10 +156,7 @@
         "decimals": 1,
         "heroUnit": "g/kg a day",
         "lines": [
-          "Older adults: 1.0–1.2 g/kg",
-          "Active: 1.4–2.0 g/kg",
-          "Trained, losing fat: 1.6–2.4 g/kg",
-          "Top of the range = upper bound"
+          "Top of the range is an upper bound, not a default."
         ],
         "title": "Protein per Day: From the 0.8 g/kg RDA to 2.4 g/kg",
         "description": "Protein per day by goal: the RDA is 0.8 g/kg for sedentary adults; older adults 1.0–1.2, active people 1.4–2.0, trained people losing fat 1.6–2.4 g/kg (an upper bound). Educational, not medical advice.",
@@ -171,7 +168,31 @@
           "Active / building muscle: 1.4–2.0 g/kg",
           "Losing fat while preserving muscle: 1.6–2.4 g/kg",
           "treat the top of the range as an upper bound rather than a default."
-        ]
+        ],
+        "bars": [
+          {
+            "label": "Sedentary (RDA)",
+            "lo": 0.8,
+            "hi": 0.8
+          },
+          {
+            "label": "Older adults",
+            "lo": 1.0,
+            "hi": 1.2
+          },
+          {
+            "label": "Active",
+            "lo": 1.4,
+            "hi": 2.0
+          },
+          {
+            "label": "Trained, losing fat",
+            "lo": 1.6,
+            "hi": 2.4
+          }
+        ],
+        "barUnit": "g/kg",
+        "barMax": 2.5
       }
     },
     {

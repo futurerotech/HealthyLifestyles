@@ -181,41 +181,64 @@ async function sheetPin(s) {
   return { png: await sharp(Buffer.from(body)).png().toBuffer(), headline: { lines: title, size: SHEET.titleSize, weight: 800, W: SHEET.W } };
 }
 
-// (C) Short video: animated hero number, supporting lines, CTA card. 1080x1920, 24 fps, 10 s.
-const VIDEO = { W: 1080, H: 1920, fps: 24, seconds: 10, headlineSize: 120, headlineChars: 15 };
+// (C) Short video: centered animated hero number, optional animated range bars, supporting
+// lines, CTA card. 1080x1920, 24 fps, 10 s. Everything stays above y = SAFE_BOTTOM so the
+// bottom band (where Pinterest overlays its controls, bottom-right) is left clear.
+const VIDEO = { W: 1080, H: 1920, fps: 24, seconds: 10, headlineSize: 120, headlineChars: 15, SAFE_BOTTOM: 1660 };
 function videoFrame(v, tool, t) {
   const head = wrap(v.headline, VIDEO.headlineChars);
   const ease = (x) => 1 - Math.pow(1 - Math.min(Math.max(x, 0), 1), 3);
+  const cx = VIDEO.W / 2;
   if (t >= 7) { // CTA card (last 3 s)
     const a = ease((t - 7) / 0.4);
     return svg(VIDEO.W, VIDEO.H, `<rect width="${VIDEO.W}" height="${VIDEO.H}" fill="${C.green700}"/>
       ${logo(70, 80, false)}
       <g opacity="${a}">
-        ${txt(wrap(tool, 14), 540, 780, 120, 800, '#fff', 1.1, 'middle')}
-        <rect x="190" y="1050" width="700" height="130" rx="65" fill="#fff"/>
-        <text x="540" y="1135" text-anchor="middle" font-family="${FONT}" font-size="52" font-weight="800" fill="${C.green700}">Try it free →</text>
-        <text x="540" y="1300" text-anchor="middle" font-family="${FONT}" font-size="44" font-weight="600" fill="#dcfce7">healthylifesstyles.com</text>
-        <text x="540" y="1380" text-anchor="middle" font-family="${FONT}" font-size="36" fill="#bbf7d0">${DISCLAIMER}</text>
+        ${txt(wrap(tool, 14), cx, 760, 120, 800, '#fff', 1.1, 'middle')}
+        <rect x="190" y="1030" width="700" height="130" rx="65" fill="#fff"/>
+        <text x="${cx}" y="1115" text-anchor="middle" font-family="${FONT}" font-size="52" font-weight="800" fill="${C.green700}">Try it free →</text>
+        <text x="${cx}" y="1290" text-anchor="middle" font-family="${FONT}" font-size="64" font-weight="800" fill="#ffffff">healthylifesstyles.com</text>
+        <text x="${cx}" y="1390" text-anchor="middle" font-family="${FONT}" font-size="38" fill="#bbf7d0">${DISCLAIMER}</text>
       </g>`);
   }
   const shown = v.hero * ease((t - 0.4) / 2.2);
   const heroTxt = fmt(shown, v.decimals) + (v.heroSuffix || '');
+  const bars = v.bars || [];
+  const heroY = bars.length ? 800 : 1000, heroSize = bars.length ? 220 : 300;
+  let y = bars.length ? 1000 : 1240;
+  let body = '';
+  if (bars.length) {
+    const x0 = 150, x1 = 930, max = v.barMax, px = (n) => x0 + (n / max) * (x1 - x0);
+    bars.forEach((b, i) => {
+      const a = ease((t - 2.8 - i * 0.45) / 0.6);
+      const lo = px(b.lo), hi = px(b.hi), w = Math.max(18, (hi - lo) * a);
+      const val = b.lo === b.hi ? fmt(b.lo, 1) : `${fmt(b.lo, 1)}–${fmt(b.hi, 1)}`;
+      body += `<g opacity="${Math.min(1, a * 1.5)}">
+        <text x="${x0}" y="${y}" font-family="${FONT}" font-size="44" font-weight="700" fill="#fff">${esc(b.label)}</text>
+        <text x="${x1}" y="${y}" text-anchor="end" font-family="${FONT}" font-size="44" font-weight="700" fill="#bbf7d0">${esc(val)} ${esc(v.barUnit)}</text>
+        <rect x="${x0}" y="${y + 22}" width="${x1 - x0}" height="26" rx="13" fill="#ffffff" fill-opacity="0.14"/>
+        <rect x="${lo}" y="${y + 22}" width="${w}" height="26" rx="13" fill="${C.green}"/></g>`;
+      y += 120;
+    });
+    y += 10;
+  }
   const lines = v.lines || (v.sub ? [v.sub] : []);
-  let row = 0;
-  const lineSvg = lines.map((l, i) => {
-    const a = ease((t - 3 - i * 0.8) / 0.5);
-    const parts = wrap(l, 28);
-    const out = parts.map((part, k) => `<text x="80" y="${1250 + (row + k) * 78}" opacity="${a}" font-family="${FONT}" font-size="58" font-weight="700" fill="#fff">${esc(part)}</text>`).join('');
-    row += parts.length + 0.4;
-    return out;
-  }).join('');
+  lines.forEach((l, i) => {
+    const a = ease((t - (bars.length ? 5 : 3) - i * 0.8) / 0.5);
+    for (const part of wrap(l, bars.length ? 30 : 26)) {
+      body += `<text x="${cx}" y="${y}" opacity="${a}" text-anchor="middle" font-family="${FONT}" font-size="${bars.length ? 50 : 58}" font-weight="700" fill="#fff">${esc(part)}</text>`;
+      y += bars.length ? 66 : 78;
+    }
+    y += 24;
+  });
+  if (y - 66 > VIDEO.SAFE_BOTTOM) throw new Error(`video text below safe area (${y}) for "${v.headline}"`);
   return svg(VIDEO.W, VIDEO.H, `<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b3d2e"/><stop offset="1" stop-color="#05140f"/></linearGradient></defs>
     <rect width="${VIDEO.W}" height="${VIDEO.H}" fill="url(#g)"/>
     ${logo(70, 80, false)}
-    <g opacity="${ease(t / 0.4)}">${txt(head, 80, 320, VIDEO.headlineSize, 800, '#fff')}</g>
-    <text x="80" y="1020" font-family="${FONT}" font-size="300" font-weight="800" fill="#fff">${esc(heroTxt)}</text>
-    <text x="88" y="1120" font-family="${FONT}" font-size="64" font-weight="600" fill="#bbf7d0">${esc(v.heroUnit)}</text>
-    ${lineSvg}`);
+    <g opacity="${ease(t / 0.4)}">${txt(head, cx, 300, VIDEO.headlineSize, 800, '#fff', 1.12, 'middle')}</g>
+    <text x="${cx}" y="${heroY}" text-anchor="middle" font-family="${FONT}" font-size="${heroSize}" font-weight="800" fill="#fff">${esc(heroTxt)}</text>
+    <text x="${cx}" y="${heroY + (bars.length ? 80 : 100)}" text-anchor="middle" font-family="${FONT}" font-size="64" font-weight="600" fill="#bbf7d0">${esc(v.heroUnit)}</text>
+    ${body}`);
 }
 async function videoPin(v, tool, outMp4, outThumb) {
   const dir = join(tmpdir(), `hls-pin-frames-${process.pid}-${Math.random().toString(36).slice(2)}`);
@@ -277,7 +300,7 @@ for (const a of spec.articles) {
     }
     const evidence = norm(item.evidence.join(' '));
     const typed = [...(item.imageText || []), item.headline, item.hero, item.heroUnit, item.sub, ...(item.lines || []), item.title, item.description, item.alt, item.note,
-      ...(item.rows || []).flatMap((r) => [r.label, ...typedNumbers(r)]), ...(item.steps || []).map((n) => fmt(n, 0)), ...(item.kcal || []).map(String),
+      ...(item.rows || []).flatMap((r) => [r.label, ...typedNumbers(r)]), ...(item.bars || []).flatMap((b) => [b.label, fmt(b.lo, 1), fmt(b.hi, 1)]), ...(item.steps || []).map((n) => fmt(n, 0)), ...(item.kcal || []).map(String),
       item.heightCm, item.strideFactor].filter((x) => x !== undefined).join(' ');
     for (const n of new Set(numbersIn(typed))) if (!numberSupported(n, evidence)) errs.push(`number "${n}" not in evidence`);
     if (item.headline && item.headline.split(/\s+/).length > 8) errs.push('headline over 8 words');
@@ -338,9 +361,9 @@ writeFileSync(path(new URL('alt-text.csv', DOCS)), csv([
   ...order.map((r) => [r.publish, r.kind, r.item.title, mediaUrl(r.media), r.item.alt]),
   ...held.map((r) => ['(held)', r.kind, r.item.title, mediaUrl(r.media), r.item.alt]),
 ]));
-const claims = (r) => r.kind === 'photo' ? `${r.item.headline}: ${r.item.hero} ${r.item.heroUnit}`
+const claims = (r) => r.kind === 'photo' ? (r.item.hero === undefined ? `${r.item.headline} (owner-supplied image text; claims in description)` : `${r.item.headline}: ${r.item.hero} ${r.item.heroUnit}`)
   : r.kind === 'sheet' ? sheetRows(r.item).map((x) => `${x.label}: ${x.metric}${x.us ? ` (${x.us})` : ''}`).join('; ') + `; note: ${r.item.note}`
-  : `${r.item.headline}: ${fmt(r.item.hero, r.item.decimals)} ${r.item.heroUnit}; ${(r.item.lines || [r.item.sub]).join('; ')}`;
+  : `${r.item.headline}: ${fmt(r.item.hero, r.item.decimals)} ${r.item.heroUnit}; ${[...(r.item.bars || []).map((b) => `${b.label}: ${b.lo === b.hi ? fmt(b.lo, 1) : `${fmt(b.lo, 1)}–${fmt(b.hi, 1)}`} ${r.item.barUnit} (bar)`), ...(r.item.lines || [r.item.sub])].join('; ')}`;
 writeFileSync(path(new URL('review.md', DOCS)), [
   `# Pinterest batch v2 (draft, nothing posted)`,
   '',

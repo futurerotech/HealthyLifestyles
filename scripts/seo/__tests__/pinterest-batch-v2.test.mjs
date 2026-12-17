@@ -52,8 +52,9 @@ test('protein: sheet and video carry RDA 0.8, 1.0-1.2, 1.4-2.0, 1.6-2.4 and the 
   const rows = p.sheet.rows.map((r) => r.value ?? `${r.lo}-${r.hi}`).join(' ');
   for (const v of ['0.8', '1-1.2', '1.4-2', '1.6-2.4']) assert.ok(rows.includes(v), v);
   assert.equal(p.sheet.note, 'Top of the range is an upper bound, not a default.');
-  const lines = p.video.lines.join(' ');
-  for (const v of ['1.0–1.2', '1.4–2.0', '1.6–2.4', 'upper bound']) assert.ok(lines.includes(v), v);
+  const bars = p.video.bars.map((b) => (b.lo === b.hi ? b.lo.toFixed(1) : `${b.lo.toFixed(1)}–${b.hi.toFixed(1)}`));
+  assert.deepEqual(bars, ['0.8', '1.0–1.2', '1.4–2.0', '1.6–2.4']);
+  assert.equal(p.video.lines.join(' '), 'Top of the range is an upper bound, not a default.');
   assert.equal(p.video.hero, 0.8);
   assert.equal(p.photo.readyMade, 'ready-protein.png');
   for (const v of ['0.8', '1.0–1.2', '1.4–2.0', '1.6–2.4', 'upper bound']) assert.ok(p.photo.description.includes(v), `photo description ${v}`);
