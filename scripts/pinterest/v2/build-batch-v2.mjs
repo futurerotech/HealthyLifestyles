@@ -1,6 +1,6 @@
 // Pinterest batch v2 (draft only: nothing is uploaded or posted).
 //
-//   node scripts/pinterest/v2/build-batch-v2.mjs --start 2027-01-15 [--today 2026-12-17]
+//   node scripts/pinterest/v2/build-batch-v2.mjs --start 2027-01-15[THH:MM:SS] [--today 2026-12-17] [--slots 13:00,15:00,...]
 //
 // Formats per article: photo-hook (A, 1000x1500 PNG), cheat sheet (B, 1000x1500 PNG),
 // short video (C, 1080x1920 MP4, <= 12 s, built with sharp frames + local ffmpeg).
@@ -23,7 +23,16 @@ const arg = (name, fallback) => {
   return i > 0 ? process.argv[i + 1] : fallback;
 };
 const START = arg('start');
-if (!/^\d{4}-\d{2}-\d{2}$/.test(START || '')) { console.error('Usage: --start YYYY-MM-DD'); process.exit(2); }
+if (!/^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}:\d{2})?$/.test(START || '')) { console.error('Usage: --start YYYY-MM-DD[THH:MM:SS] [--slots 13:00,15:00,...]'); process.exit(2); }
+// Publish slots (UTC, HH:MM). Default: one pin every 2 hours in US daytime, 7 a day.
+const SLOTS = arg('slots', '13:00,15:00,17:00,19:00,21:00,23:00,01:00').split(',').map((s) => s.trim()).sort();
+if (!SLOTS.length || SLOTS.some((s) => !/^([01]\d|2[0-3]):[0-5]\d$/.test(s))) { console.error('--slots must be HH:MM,HH:MM,...'); process.exit(2); }
+// Slot times in chronological order, from `from` (inclusive).
+function* slotsFrom(from) {
+  for (let day = Date.parse(`${from.slice(0, 10)}T00:00:00Z`); ; day += 86400000) {
+    for (const s of SLOTS) { const at = `${new Date(day).toISOString().slice(0, 10)}T${s}:00`; if (at >= from) yield at; }
+  }
+}
 const TODAY = arg('today', new Date().toISOString().slice(0, 10));
 const DOCS = new URL(`${arg('out', 'docs/review-20261217/pinterest-batch-v2')}/`, ROOT);
 const MEDIA = new URL('public/pins/v2/', ROOT);
@@ -347,7 +356,8 @@ await sharp({ create: { width: 4 * TILE_W, height: Math.ceil(results.length / 4)
 const held = results.filter((r) => r.item.status === 'hold');
 const schedulable = results.filter((r) => r.item.status !== 'hold');
 const order = ['photo', 'sheet', 'video'].flatMap((k) => schedulable.filter((r) => r.kind === k));
-order.forEach((r, i) => { r.publish = new Date(Date.parse(`${START}T09:00:00Z`) + i * 86400000).toISOString().slice(0, 19); });
+const slots = slotsFrom(START.length === 10 ? `${START}T00:00:00` : START);
+order.forEach((r) => { r.publish = slots.next().value; });
 
 const cell = (v) => (/[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v));
 const csv = (rows) => rows.map((r) => r.map(cell).join(',')).join('\n') + '\n';

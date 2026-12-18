@@ -60,15 +60,15 @@ test('protein: sheet and video carry RDA 0.8, 1.0-1.2, 1.4-2.0, 1.6-2.4 and the 
   for (const v of ['0.8', '1.0–1.2', '1.4–2.0', '1.6–2.4', 'upper bound']) assert.ok(p.photo.description.includes(v), `photo description ${v}`);
 });
 
-test('outputs: CSV columns, consecutive 09:00 UTC dates, video rows have a thumbnail, media only in public/pins/v2', (t) => {
+test('outputs: CSV columns, increasing dates on the default slots, video rows have a thumbnail, media only in public/pins/v2', (t) => {
   if (!existsSync(new URL(DOCS + 'pinterest-bulk.csv', root))) return t.skip('batch not built');
   const [header, ...rows] = parseCsv(read(DOCS + 'pinterest-bulk.csv'));
   assert.deepEqual(header, ['Title', 'Media URL', 'Pinterest board', 'Thumbnail', 'Description', 'Link', 'Publish date', 'Keywords']);
   assert.equal(rows.length, 12);
-  const first = Date.parse(`${rows[0][6]}Z`);
+  const SLOTS = ['13:00', '15:00', '17:00', '19:00', '21:00', '23:00', '01:00'];
   rows.forEach((r, i) => {
-    assert.equal(Date.parse(`${r[6]}Z`), first + i * 86400000);
-    assert.match(r[6], /T09:00:00$/);
+    if (i) assert.ok(r[6] > rows[i - 1][6], `${r[6]} after ${rows[i - 1][6]}`);
+    assert.ok(SLOTS.includes(r[6].slice(11, 16)) && r[6].endsWith(':00'), r[6]);
     const file = r[1].split('/pins/v2/')[1];
     assert.ok(existsSync(new URL(`public/pins/v2/${file}`, root)), file);
     if (file.endsWith('.mp4')) assert.match(r[3], /\/pins\/v2\/v2-video__[a-z0-9-]+\.thumb\.png$/);
