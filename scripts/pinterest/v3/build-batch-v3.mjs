@@ -1,7 +1,7 @@
 // Pinterest batch v3: Google Flow briefs + CSV builder (draft only: nothing is uploaded or posted,
 // and no image or video is generated here).
 //
-//   node scripts/pinterest/v3/build-batch-v3.mjs [--today 2026-12-18] [--start YYYY-MM-DDT09:00:00 | --after-csv <final v2 CSV>] [--check]
+//   node scripts/pinterest/v3/build-batch-v3.mjs [--today 2026-12-18] [--slots 13:00,15:00,...] [--start YYYY-MM-DDTHH:MM:00 | --after-csv <final v2 CSV>] [--check]
 //
 // For each topic in pins-v3.json, four pins: photo (photo-hook, one big number), sheet (cheat-sheet
 // table), steps (numbered list), compare (two-sided comparison). The builder:
@@ -10,8 +10,8 @@
 //      and conv blocks, never typed;
 //   2. writes flow-briefs.md with the exact on-image text, button, scene prompt, CSV fields and alt text;
 //   3. looks for ready-made images in <out>/ready/ (1000x1500 PNG, named ready-<slug>-<format>.png;
-//      ready-<slug>.png counts as the photo pin). Pins with a ready image are scheduled 3 a day
-//      (09:00, 14:00, 19:00 UTC) from the next slot after every Publish date already in
+//      ready-<slug>.png counts as the photo pin). Pins with a ready image are scheduled on --slots
+//      (default every 2 h, 13:00-01:00 UTC, 7 a day) from the next slot after every Publish date already in
 //      docs/review-*/pinterest-batch*/*.csv (or --start); the rest stay held.
 // Outputs: docs/review-<today>/pinterest-batch-v3/ only.
 import sharp from 'sharp';
@@ -30,8 +30,11 @@ const OUT_REL = arg('out', `docs/review-${TODAY.replace(/-/g, '')}/pinterest-bat
 const DOCS = new URL(`${OUT_REL}/`, ROOT);
 const READY = new URL('ready/', DOCS);
 const DISCLAIMER = 'Educational, not medical advice.';
-const SLOTS = ['09:00:00', '14:00:00', '19:00:00'];
+// Publish slots (UTC, HH:MM). Default: one pin every 2 hours in US daytime, 7 a day.
+const SLOTS = arg('slots', '13:00,15:00,17:00,19:00,21:00,23:00,01:00').split(',').map((s) => s.trim()).sort();
+if (!SLOTS.length || SLOTS.some((s) => !/^([01]\d|2[0-3]):[0-5]\d$/.test(s))) { console.error('--slots must be HH:MM,HH:MM,...'); process.exit(2); }
 const MAX_DAYS_PER_CSV = 30;
+const MAX_PINS_PER_CSV = 200;
 const FORMATS = ['photo', 'sheet', 'steps', 'compare'];
 const FORMAT_NAME = { photo: 'Photo-hook', sheet: 'Cheat sheet', steps: 'Numbered steps', compare: 'Comparison' };
 const KEYWORDS = {
@@ -207,17 +210,14 @@ else for (const d of readdirSync(new URL('docs/', ROOT)).filter((d) => /^review-
   }
 }
 const lastPlanned = planned.map((x) => x.at).sort().pop();
-function nextSlot(after) {
-  const day = Date.parse(`${after.slice(0, 10)}T00:00:00Z`);
-  for (let k = 0; ; k++) {
-    for (const s of SLOTS) {
-      const at = `${new Date(day + k * 86400000).toISOString().slice(0, 10)}T${s}`;
-      if (at > after) return at;
-    }
+// Slot times in chronological order, strictly after `after` (or from it, inclusive).
+function* slotsAfter(after, inclusive = false) {
+  for (let day = Date.parse(`${after.slice(0, 10)}T00:00:00Z`); ; day += 86400000) {
+    for (const s of SLOTS) { const at = `${new Date(day).toISOString().slice(0, 10)}T${s}:00`; if (inclusive ? at >= after : at > after) yield at; }
   }
 }
-const START = arg('start') || nextSlot([lastPlanned, `${TODAY}T23:59:59`].filter(Boolean).sort().pop());
-if (!SLOTS.includes(START.slice(11))) { console.error(`--start must be YYYY-MM-DDT${SLOTS.join('|')}`); process.exit(2); }
+const START = arg('start') || slotsAfter([lastPlanned, `${TODAY}T00:00:00`].filter(Boolean).sort().pop()).next().value;
+if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:00$/.test(START) || !SLOTS.includes(START.slice(11, 16))) { console.error(`--start must be YYYY-MM-DDTHH:MM:00 on a slot (${SLOTS.join(', ')})`); process.exit(2); }
 // Order: take formats in turn and step through topics, so neighbours differ in topic and format.
 const ready = pins.filter((p) => p.ready);
 const order = [];
@@ -226,12 +226,8 @@ for (let i = 0; queues.some((q) => q.length); i++) {
   const q = queues[i % FORMATS.length];
   if (q.length) order.push(q.splice(Math.floor(i / FORMATS.length) % q.length, 1)[0]);
 }
-const startDay = Date.parse(`${START.slice(0, 10)}T00:00:00Z`);
-const firstSlot = SLOTS.indexOf(START.slice(11));
-order.forEach((p, i) => {
-  const n = firstSlot + i;
-  p.publish = `${new Date(startDay + Math.floor(n / SLOTS.length) * 86400000).toISOString().slice(0, 10)}T${SLOTS[n % SLOTS.length]}`;
-});
+const slots = slotsAfter(START, true);
+order.forEach((p) => { p.publish = slots.next().value; });
 const held = pins.filter((p) => !p.ready);
 
 // ---------- outputs ----------
@@ -240,15 +236,19 @@ const cell = (v) => (/[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""'
 const csv = (rows) => rows.map((r) => r.map(cell).join(',')).join('\n') + '\n';
 const mediaUrl = (f) => `${ORIGIN}/pins/v3/${f}`;
 const HEADER = ['Title', 'Media URL', 'Pinterest board', 'Thumbnail', 'Description', 'Link', 'Publish date', 'Keywords'];
-const days = [...new Set(order.map((p) => p.publish.slice(0, 10)))];
-const parts = [];
-for (let k = 0; k * MAX_DAYS_PER_CSV < days.length; k++) {
-  const span = days.slice(k * MAX_DAYS_PER_CSV, (k + 1) * MAX_DAYS_PER_CSV);
-  const rows = order.filter((p) => span.includes(p.publish.slice(0, 10)));
+// Split into parts of at most MAX_DAYS_PER_CSV distinct dates and MAX_PINS_PER_CSV rows (Pinterest limit).
+const chunks = [];
+for (const p of order) {
+  const cur = chunks[chunks.length - 1];
+  const day = p.publish.slice(0, 10);
+  if (!cur || cur.length >= MAX_PINS_PER_CSV || (!cur.some((x) => x.publish.startsWith(day)) && new Set(cur.map((x) => x.publish.slice(0, 10))).size >= MAX_DAYS_PER_CSV)) chunks.push([p]);
+  else cur.push(p);
+}
+const parts = chunks.map((rows, k) => {
   const file = `pinterest-bulk-part${k + 1}.csv`;
   writeFileSync(path(new URL(file, DOCS)), csv([HEADER, ...rows.map((p) => [p.title, mediaUrl(p.ready), p.board, '', p.description, p.link, p.publish, KEYWORDS[p.board]])]));
-  parts.push({ file, from: span[0], to: span[span.length - 1], rows: rows.length });
-}
+  return { file, from: rows[0].publish.slice(0, 10), to: rows[rows.length - 1].publish.slice(0, 10), rows: rows.length };
+});
 // Leftover parts from an earlier run are emptied to the header (never deleted), so stale dates are not reused.
 for (const f of readdirSync(DOCS).filter((f) => /^pinterest-bulk-part\d+\.csv$/.test(f) && !parts.some((p) => p.file === f))) writeFileSync(path(new URL(f, DOCS)), csv([HEADER]));
 writeFileSync(path(new URL('alt-text.csv', DOCS)), csv([
@@ -304,9 +304,9 @@ writeFileSync(path(new URL('review.md', DOCS)), [
   '',
   `Pins ${pins.length} (topics ${spec.topics.length} × ${FORMATS.join('/')}) · scheduled ${order.length} · held ${held.length} (no ready image) · skipped ${skipped.length}.`,
   '',
-  `Schedule: 3 a day at ${SLOTS.map((s) => s.slice(0, 5)).join(', ')} UTC, starting ${START.replace('T', ' ')} (${arg('start') ? 'set by --start' : `next free slot after the last planned pin ${lastPlanned ? lastPlanned.replace('T', ' ') : '(none)'}, from ${planned.length} rows in ${AFTER_CSV || 'earlier batch CSVs'}`}). Rerun with --after-csv <final rescheduled v2 CSV> or --start once v2 is final.`,
+  `Schedule: ${SLOTS.length} a day at ${SLOTS.join(', ')} UTC, starting ${START.replace('T', ' ')} (${arg('start') ? 'set by --start' : `next free slot after the last planned pin ${lastPlanned ? lastPlanned.replace('T', ' ') : '(none)'}, from ${planned.length} rows in ${AFTER_CSV || 'earlier batch CSVs'}`}). Rerun with --after-csv <final rescheduled v2 CSV> or --start once v2 is final.`,
   '',
-  '## CSV parts (max 30 days of dates each)',
+  '## CSV parts (max 30 days of dates and 200 pins each)',
   '',
   ...(parts.length ? parts.map((p) => `- ${p.file}: ${p.rows} pins, ${p.from} → ${p.to}`) : ['- none yet: no ready images. Add images under ready/ and rerun.']),
   '',

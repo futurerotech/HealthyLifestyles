@@ -50,5 +50,5 @@ test('flow-briefs.md lists all 60 ready file names with text, prompt, CSV fields
 test('review: no ready images yet, so all 60 pins are held and nothing is scheduled', () => {
   const r = read(`${DOCS}review.md`);
   assert.match(r, /scheduled 0 · held 60/);
-  assert.match(r, /3 a day at 09:00, 14:00, 19:00 UTC/);
+  assert.match(r, /7 a day at 01:00, 13:00, 15:00, 17:00, 19:00, 21:00, 23:00 UTC/);
 });
