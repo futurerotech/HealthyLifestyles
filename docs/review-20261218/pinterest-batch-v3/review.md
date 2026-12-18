@@ -4,7 +4,7 @@ Built 2026-12-18 by `node scripts/pinterest/v3/build-batch-v3.mjs`. No images or
 
 Pins 60 (topics 15 × photo/sheet/steps/compare) · scheduled 0 · held 60 (no ready image) · skipped 0.
 
-Schedule: 3 a day at 09:00, 14:00, 19:00 UTC, starting 2027-01-26 14:00:00 = next free slot after the last planned pin (2027-01-26 09:00:00, from 12 rows in earlier batch CSVs).
+Schedule: 3 a day at 09:00, 14:00, 19:00 UTC, starting 2027-01-26 14:00:00 (next free slot after the last planned pin 2027-01-26 09:00:00, from 12 rows in earlier batch CSVs). Rerun with --after-csv <final rescheduled v2 CSV> or --start once v2 is final.
 
 ## CSV parts (max 30 days of dates each)
 

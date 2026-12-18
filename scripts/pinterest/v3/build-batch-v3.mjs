@@ -1,7 +1,7 @@
 // Pinterest batch v3: Google Flow briefs + CSV builder (draft only: nothing is uploaded or posted,
 // and no image or video is generated here).
 //
-//   node scripts/pinterest/v3/build-batch-v3.mjs [--today 2026-12-18] [--start 2027-01-27T09:00:00] [--check]
+//   node scripts/pinterest/v3/build-batch-v3.mjs [--today 2026-12-18] [--start YYYY-MM-DDT09:00:00 | --after-csv <final v2 CSV>] [--check]
 //
 // For each topic in pins-v3.json, four pins: photo (photo-hook, one big number), sheet (cheat-sheet
 // table), steps (numbered list), compare (two-sided comparison). The builder:
@@ -189,15 +189,21 @@ const parseCsv = (text) => {
   return rows;
 };
 const planned = [];
-for (const d of readdirSync(new URL('docs/', ROOT)).filter((d) => /^review-\d{8}$/.test(d))) {
+const readPlanned = (file, label) => {
+  const [head, ...rows] = parseCsv(readFileSync(file, 'utf8'));
+  const col = head.indexOf('Publish date');
+  if (col < 0) throw new Error(`${label}: no "Publish date" column`);
+  for (const r of rows) if (r[col]) planned.push({ at: r[col], from: label });
+};
+// --after-csv <file>: start after the last pin of that CSV only (e.g. the final rescheduled v2 CSV).
+// Otherwise: after the last pin in any earlier batch CSV under docs/review-*/pinterest-batch*/.
+const AFTER_CSV = arg('after-csv');
+if (AFTER_CSV) readPlanned(new URL(AFTER_CSV, ROOT), AFTER_CSV);
+else for (const d of readdirSync(new URL('docs/', ROOT)).filter((d) => /^review-\d{8}$/.test(d))) {
   for (const b of readdirSync(new URL(`docs/${d}/`, ROOT)).filter((b) => /^pinterest-batch/.test(b))) {
     const dir = new URL(`docs/${d}/${b}/`, ROOT);
     if (path(dir) === path(DOCS)) continue; // this batch's own CSVs are rebuilt below
-    for (const f of readdirSync(dir).filter((f) => /^pinterest-bulk.*\.csv$/.test(f))) {
-      const [head, ...rows] = parseCsv(readFileSync(new URL(f, dir), 'utf8'));
-      const col = head.indexOf('Publish date');
-      for (const r of rows) if (r[col]) planned.push({ at: r[col], from: `docs/${d}/${b}/${f}` });
-    }
+    for (const f of readdirSync(dir).filter((f) => /^pinterest-bulk.*\.csv$/.test(f))) readPlanned(new URL(f, dir), `docs/${d}/${b}/${f}`);
   }
 }
 const lastPlanned = planned.map((x) => x.at).sort().pop();
@@ -298,7 +304,7 @@ writeFileSync(path(new URL('review.md', DOCS)), [
   '',
   `Pins ${pins.length} (topics ${spec.topics.length} × ${FORMATS.join('/')}) · scheduled ${order.length} · held ${held.length} (no ready image) · skipped ${skipped.length}.`,
   '',
-  `Schedule: 3 a day at ${SLOTS.map((s) => s.slice(0, 5)).join(', ')} UTC, starting ${START.replace('T', ' ')} = next free slot after the last planned pin (${lastPlanned ? lastPlanned.replace('T', ' ') : 'none'}, from ${planned.length} rows in earlier batch CSVs).`,
+  `Schedule: 3 a day at ${SLOTS.map((s) => s.slice(0, 5)).join(', ')} UTC, starting ${START.replace('T', ' ')} (${arg('start') ? 'set by --start' : `next free slot after the last planned pin ${lastPlanned ? lastPlanned.replace('T', ' ') : '(none)'}, from ${planned.length} rows in ${AFTER_CSV || 'earlier batch CSVs'}`}). Rerun with --after-csv <final rescheduled v2 CSV> or --start once v2 is final.`,
   '',
   '## CSV parts (max 30 days of dates each)',
   '',
