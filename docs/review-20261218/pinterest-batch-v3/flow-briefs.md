@@ -1,6 +1,6 @@
 # Pinterest batch v3: Google Flow briefs (draft; nothing generated, uploaded or posted)
 
-15 topics × 4 formats = 60 pins. Every number in the on-image text, title and description was checked against the live article on 2026-12-18 (verbatim quotes; typed numbers present in the quotes). US units in brackets are computed from the metric value.
+15 topics × 4 formats = 113 pins. Every number in the on-image text, title and description was checked against the live article on 2026-12-18 (verbatim quotes; typed numbers present in the quotes). US units in brackets are computed from the metric value.
 
 **Rules for every image:** 1000x1500 px (2:3). Put the text exactly as written below; do not change numbers or units. Real logo top-left: `scripts/pinterest/logo.png`. Keep the bottom-right ~200 px clear. Headline at least ~90 px tall at full size, so it stays readable at 236 px wide. Button text exactly as given.
 

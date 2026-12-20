@@ -44,6 +44,9 @@ const KEYWORDS = {
   'Healthy Weight': 'healthy weight, bmi, calorie calculator',
   'Heart Health': 'heart health, heart rate, cardio training',
   'Pregnancy': 'pregnancy, due date, pregnancy calculator',
+  'Mental Wellbeing': 'mental health, stress relief, wellbeing',
+  "Women's Health": "women's health, menstrual cycle, fertility",
+  'Healthy Habits': 'healthy habits, healthy lifestyle, wellness',
 };
 
 // ---------- text + evidence guard (same rules as v1/v2) ----------
@@ -166,6 +169,31 @@ if (problems.length) {
   for (const { id, errs } of problems) console.error(`FAILED ${id}\n  - ${errs.join('\n  - ')}`);
   process.exit(1);
 }
+// ---------- owner-made tool sheets (sheets-v3.json) ----------
+// Text comes from the owner's images (no article guard); each link must return 200 or the pin is held.
+const SHEETS_FILE = new URL('scripts/pinterest/v3/sheets-v3.json', ROOT);
+const sheets = existsSync(SHEETS_FILE) ? JSON.parse(readFileSync(SHEETS_FILE, 'utf8')) : { sheets: [] };
+const linkErrors = [];
+for (const s of sheets.sheets) {
+  const sensitive = sheets.sensitive.some((k) => k.endsWith('-') ? s.slug.startsWith(k) : s.slug === k);
+  const ending = sensitive ? 'Educational, not a diagnosis.' : DISCLAIMER;
+  const errs = [];
+  if (s.title.length > 100) errs.push(`title ${s.title.length} > 100`);
+  if (s.description.length > 500) errs.push(`description ${s.description.length} > 500`);
+  if (!s.description.endsWith(ending)) errs.push(`description must end with "${ending}"`);
+  if (!KEYWORDS[s.board]) errs.push(`unknown board ${s.board}`);
+  if (errs.length) { problems.push({ id: `${s.slug}__tool-sheet`, errs }); continue; }
+  const page = `${ORIGIN}/tools/${s.tool}`;
+  const status = (await fetch(page, { redirect: 'manual' })).status;
+  if (status !== 200) linkErrors.push(`${s.slug}: ${page} returned ${status} (held)`);
+  pins.push({ id: `${s.slug}__tool-sheet`, slug: s.slug, kind: 'sheet', board: s.board, keywords: s.keywords, title: s.title, description: s.description,
+    link: `${page}?${sheets.utm}&utm_content=${s.slug}`, linkOk: status === 200, sections: [`/tools/${s.tool}`], img: { headline: s.title },
+    alt: `Cheat sheet pin. ${s.title}. ${s.description.replace(/ Educational, not (medical advice|a diagnosis)\.$/, '')}` });
+}
+if (problems.length) {
+  for (const { id, errs } of problems) console.error(`FAILED ${id}\n  - ${errs.join('\n  - ')}`);
+  process.exit(1);
+}
 if (process.argv.includes('--check')) { console.log(`guard ok: ${pins.length} pins`); process.exit(0); }
 
 // ---------- ready images ----------
@@ -176,6 +204,7 @@ for (const pin of pins) {
   if (!name) continue;
   const m = await sharp(path(new URL(name, READY))).metadata();
   if (m.width !== 1000 || m.height !== 1500) { readyErrors.push(`${name}: ${m.width}x${m.height}, expected 1000x1500 (held)`); continue; }
+  if (pin.linkOk === false) continue; // tool page not live: held
   pin.ready = name;
 }
 const unknownReady = readyFiles.filter((f) => !pins.some((p) => p.ready === f) && !readyErrors.some((e) => e.startsWith(f)));
@@ -192,8 +221,8 @@ const parseCsv = (text) => {
   return rows;
 };
 const planned = [];
-const readPlanned = (file, label) => {
-  const [head, ...rows] = parseCsv(readFileSync(file, 'utf8'));
+const readPlanned = (file, label, text) => {
+  const [head, ...rows] = parseCsv(text ?? readFileSync(file, 'utf8'));
   const col = head.indexOf('Publish date');
   if (col < 0) throw new Error(`${label}: no "Publish date" column`);
   for (const r of rows) if (r[col]) planned.push({ at: r[col], from: label });
@@ -201,7 +230,11 @@ const readPlanned = (file, label) => {
 // --after-csv <file>: start after the last pin of that CSV only (e.g. the final rescheduled v2 CSV).
 // Otherwise: after the last pin in any earlier batch CSV under docs/review-*/pinterest-batch*/.
 const AFTER_CSV = arg('after-csv');
-if (AFTER_CSV) readPlanned(new URL(AFTER_CSV, ROOT), AFTER_CSV);
+if (AFTER_CSV && /^https:\/\//.test(AFTER_CSV)) {
+  const res = await fetch(AFTER_CSV); // e.g. the raw GitHub URL of the final v2 CSV on its own branch
+  if (res.status !== 200) throw new Error(`--after-csv ${AFTER_CSV}: HTTP ${res.status}`);
+  readPlanned(null, AFTER_CSV, await res.text());
+} else if (AFTER_CSV) readPlanned(new URL(AFTER_CSV, ROOT), AFTER_CSV);
 else for (const d of readdirSync(new URL('docs/', ROOT)).filter((d) => /^review-\d{8}$/.test(d))) {
   for (const b of readdirSync(new URL(`docs/${d}/`, ROOT)).filter((b) => /^pinterest-batch/.test(b))) {
     const dir = new URL(`docs/${d}/${b}/`, ROOT);
@@ -246,7 +279,7 @@ for (const p of order) {
 }
 const parts = chunks.map((rows, k) => {
   const file = `pinterest-bulk-part${k + 1}.csv`;
-  writeFileSync(path(new URL(file, DOCS)), csv([HEADER, ...rows.map((p) => [p.title, mediaUrl(p.ready), p.board, '', p.description, p.link, p.publish, KEYWORDS[p.board]])]));
+  writeFileSync(path(new URL(file, DOCS)), csv([HEADER, ...rows.map((p) => [p.title, mediaUrl(p.ready), p.board, '', p.description, p.link, p.publish, p.keywords || KEYWORDS[p.board]])]));
   return { file, from: rows[0].publish.slice(0, 10), to: rows[rows.length - 1].publish.slice(0, 10), rows: rows.length };
 });
 // Leftover parts from an earlier run are emptied to the header (never deleted), so stale dates are not reused.
@@ -302,7 +335,7 @@ writeFileSync(path(new URL('review.md', DOCS)), [
   '',
   `Built ${TODAY} by \`node scripts/pinterest/v3/build-batch-v3.mjs\`. No images or videos are generated by code; all pin images come from Google Flow (see flow-briefs.md).`,
   '',
-  `Pins ${pins.length} (topics ${spec.topics.length} × ${FORMATS.join('/')}) · scheduled ${order.length} · held ${held.length} (no ready image) · skipped ${skipped.length}.`,
+  `Pins ${pins.length} (Flow briefs: ${spec.topics.length} topics × ${FORMATS.join('/')}; owner tool sheets: ${sheets.sheets.length}) · scheduled ${order.length} · held ${held.length} (no ready image) · skipped ${skipped.length}.`,
   '',
   `Schedule: ${SLOTS.length} a day at ${SLOTS.join(', ')} UTC, starting ${START.replace('T', ' ')} (${arg('start') ? 'set by --start' : `next free slot after the last planned pin ${lastPlanned ? lastPlanned.replace('T', ' ') : '(none)'}, from ${planned.length} rows in ${AFTER_CSV || 'earlier batch CSVs'}`}). Rerun with --after-csv <final rescheduled v2 CSV> or --start once v2 is final.`,
   '',
@@ -312,7 +345,7 @@ writeFileSync(path(new URL('review.md', DOCS)), [
   '',
   '## Ready-image check',
   '',
-  ...(readyErrors.length || unknownReady.length ? [...readyErrors.map((e) => `- ${e}`), ...unknownReady.map((f) => `- ${f}: name matches no pin (ignored)`)] : ['- no problems']),
+  ...(readyErrors.length || unknownReady.length || linkErrors.length ? [...readyErrors.map((e) => `- ${e}`), ...linkErrors.map((e) => `- ${e}`), ...unknownReady.map((f) => `- ${f}: name matches no pin (ignored)`)] : ['- no problems']),
   '',
   '## Pins',
   '',

@@ -47,8 +47,8 @@ test('flow-briefs.md lists all 60 ready file names with text, prompt, CSV fields
   assert.ok(md.includes('scripts/pinterest/logo.png'));
 });
 
-test('review: no ready images yet, so all 60 pins are held and nothing is scheduled', () => {
+test('review: the 53 owner tool sheets are scheduled; the 60 Flow briefs stay held', () => {
   const r = read(`${DOCS}review.md`);
-  assert.match(r, /scheduled 0 · held 60/);
+  assert.match(r, /scheduled 53 · held 60/);
   assert.match(r, /7 a day at 01:00, 13:00, 15:00, 17:00, 19:00, 21:00, 23:00 UTC/);
 });
